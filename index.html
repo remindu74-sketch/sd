@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="css/checkout-modal.css" />
   <link rel="stylesheet" href="css/rediseno.css" />
   <link rel="stylesheet" href="css/ajustes-rm.css" />
+  <link rel="stylesheet" href="css/estilo-oferta.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
@@ -73,16 +74,19 @@
             <button class="miniatura" data-indice="1" aria-label="Ver imagen 2"><img src="assets/images/galeria-2.jpg" alt="Mesa recibidor real, vista 3/4: estructura dorada y melamina madera nogal" loading="lazy" /></button>
             <button class="miniatura" data-indice="2" aria-label="Ver imagen 3"><img src="assets/images/galeria-3.jpg" alt="Mesa recibidor con melamina madera nogal, vista en perspectiva" loading="lazy" /></button>
             <button class="miniatura" data-indice="3" aria-label="Ver imagen 4"><img src="assets/images/galeria-4.jpg" alt="Mesa recibidor real, vista lateral izquierda" loading="lazy" /></button>
-            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5"><img src="assets/images/galeria-5.jpg" alt="Mesa recibidor en pasillo con planta y estructura dorada" loading="lazy" /></button>
-            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6"><img src="assets/images/galeria-6.jpg" alt="Mesa recibidor real, lateral derecho con tablero nogal" loading="lazy" /></button>
-            <button class="miniatura" data-indice="6" aria-label="Ver imagen 7"><img src="assets/images/galeria-7.jpg" alt="Mesa recibidor de frente con estructura dorada y melamina nogal" loading="lazy" /></button>
-            <button class="miniatura" data-indice="7" aria-label="Ver imagen 8"><img src="assets/images/galeria-8.jpg" alt="Mesa recibidor real, vista lateral con patas doradas" loading="lazy" /></button>
-            <button class="miniatura" data-indice="8" aria-label="Ver imagen 9"><img src="assets/images/galeria-9.jpg" alt="Mesa recibidor en entrada con planta y mármol" loading="lazy" /></button>
-            <button class="miniatura" data-indice="9" aria-label="Ver imagen 10"><img src="assets/images/galeria-10.jpg" alt="Detalle real: marcos dorados sobre el tablero de melamina madera nogal" loading="lazy" /></button>
-            <button class="miniatura" data-indice="10" aria-label="Ver imagen 11"><img src="assets/images/galeria-11.jpg" alt="Detalle real: vértice del tablero nogal y estructura dorada" loading="lazy" /></button>
+            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5"><img src="assets/images/galeria-5.jpg" alt="Muestra de la melamina madera nogal: color y diseño amaderado, tablero de 18 mm" loading="lazy" /></button>
+            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6"><img src="assets/images/galeria-6.jpg" alt="Mesa recibidor en pasillo con planta y estructura dorada" loading="lazy" /></button>
+            <button class="miniatura" data-indice="6" aria-label="Ver imagen 7"><img src="assets/images/galeria-7.jpg" alt="Mesa recibidor real, lateral derecho con tablero nogal" loading="lazy" /></button>
+            <button class="miniatura" data-indice="7" aria-label="Ver imagen 8"><img src="assets/images/galeria-8.jpg" alt="Mesa recibidor de frente con estructura dorada y melamina nogal" loading="lazy" /></button>
+            <button class="miniatura" data-indice="8" aria-label="Ver imagen 9"><img src="assets/images/galeria-9.jpg" alt="Mesa recibidor real, vista lateral con patas doradas" loading="lazy" /></button>
+            <button class="miniatura" data-indice="9" aria-label="Ver imagen 10"><img src="assets/images/galeria-10.jpg" alt="Detalle real: marcos dorados sobre el tablero de melamina nogal" loading="lazy" /></button>
+            <button class="miniatura" data-indice="10" aria-label="Ver imagen 11"><img src="assets/images/galeria-11.jpg" alt="Mesa recibidor en entrada con planta y mármol" loading="lazy" /></button>
+            <button class="miniatura" data-indice="11" aria-label="Ver imagen 12"><img src="assets/images/galeria-12.jpg" alt="Detalle: tablero de melamina nogal y marcos dorados" loading="lazy" /></button>
+            <button class="miniatura" data-indice="12" aria-label="Ver imagen 13"><img src="assets/images/galeria-13.jpg" alt="Detalle real: vértice del tablero nogal y estructura dorada" loading="lazy" /></button>
+            <button class="miniatura" data-indice="13" aria-label="Ver imagen 14"><img src="assets/images/galeria-14.jpg" alt="Detalle: estructura dorada de líneas paralelas" loading="lazy" /></button>
           </div>
 
-          <!-- Imágenes: assets/images/galeria-1 … galeria-11 (.webp + .jpg de respaldo, 4:5) -->
+          <!-- Imágenes: assets/images/galeria-1 … galeria-14 (.webp + .jpg de respaldo, 4:5) -->
           <div class="galeria__carrusel" id="galeria-carrusel">
             <div class="galeria__slide" data-slide="0">
               <div class="galeria__sello-peso">ANCHO<strong>80</strong>cm</div>
@@ -98,25 +102,34 @@
               <picture><source srcset="assets/images/galeria-4.webp" type="image/webp" /><img src="assets/images/galeria-4.jpg" alt="Mesa recibidor real, vista lateral izquierda" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="4">
-              <picture><source srcset="assets/images/galeria-5.webp" type="image/webp" /><img src="assets/images/galeria-5.jpg" alt="Mesa recibidor en pasillo con planta y estructura dorada" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-5.webp" type="image/webp" /><img src="assets/images/galeria-5.jpg" alt="Muestra de la melamina madera nogal: color y diseño amaderado, tablero de 18 mm" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="5">
-              <picture><source srcset="assets/images/galeria-6.webp" type="image/webp" /><img src="assets/images/galeria-6.jpg" alt="Mesa recibidor real, lateral derecho con tablero nogal" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-6.webp" type="image/webp" /><img src="assets/images/galeria-6.jpg" alt="Mesa recibidor en pasillo con planta y estructura dorada" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="6">
-              <picture><source srcset="assets/images/galeria-7.webp" type="image/webp" /><img src="assets/images/galeria-7.jpg" alt="Mesa recibidor de frente con estructura dorada y melamina nogal" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-7.webp" type="image/webp" /><img src="assets/images/galeria-7.jpg" alt="Mesa recibidor real, lateral derecho con tablero nogal" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="7">
-              <picture><source srcset="assets/images/galeria-8.webp" type="image/webp" /><img src="assets/images/galeria-8.jpg" alt="Mesa recibidor real, vista lateral con patas doradas" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-8.webp" type="image/webp" /><img src="assets/images/galeria-8.jpg" alt="Mesa recibidor de frente con estructura dorada y melamina nogal" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="8">
-              <picture><source srcset="assets/images/galeria-9.webp" type="image/webp" /><img src="assets/images/galeria-9.jpg" alt="Mesa recibidor en entrada con planta y mármol" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-9.webp" type="image/webp" /><img src="assets/images/galeria-9.jpg" alt="Mesa recibidor real, vista lateral con patas doradas" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="9">
-              <picture><source srcset="assets/images/galeria-10.webp" type="image/webp" /><img src="assets/images/galeria-10.jpg" alt="Detalle real: marcos dorados sobre el tablero de melamina madera nogal" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-10.webp" type="image/webp" /><img src="assets/images/galeria-10.jpg" alt="Detalle real: marcos dorados sobre el tablero de melamina nogal" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="10">
-              <picture><source srcset="assets/images/galeria-11.webp" type="image/webp" /><img src="assets/images/galeria-11.jpg" alt="Detalle real: vértice del tablero nogal y estructura dorada" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-11.webp" type="image/webp" /><img src="assets/images/galeria-11.jpg" alt="Mesa recibidor en entrada con planta y mármol" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="11">
+              <picture><source srcset="assets/images/galeria-12.webp" type="image/webp" /><img src="assets/images/galeria-12.jpg" alt="Detalle: tablero de melamina nogal y marcos dorados" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="12">
+              <picture><source srcset="assets/images/galeria-13.webp" type="image/webp" /><img src="assets/images/galeria-13.jpg" alt="Detalle real: vértice del tablero nogal y estructura dorada" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="13">
+              <picture><source srcset="assets/images/galeria-14.webp" type="image/webp" /><img src="assets/images/galeria-14.jpg" alt="Detalle: estructura dorada de líneas paralelas" loading="lazy" /></picture>
             </div>
           </div>
         </div>
@@ -133,26 +146,22 @@
           <button class="galeria__dot" data-indice="8" aria-label="Ir a imagen 9"></button>
           <button class="galeria__dot" data-indice="9" aria-label="Ir a imagen 10"></button>
           <button class="galeria__dot" data-indice="10" aria-label="Ir a imagen 11"></button>
+          <button class="galeria__dot" data-indice="11" aria-label="Ir a imagen 12"></button>
+          <button class="galeria__dot" data-indice="12" aria-label="Ir a imagen 13"></button>
+          <button class="galeria__dot" data-indice="13" aria-label="Ir a imagen 14"></button>
         </div>
       </section>
 
       <!-- ---------------- INFO DE COMPRA ---------------- -->
       <section class="info-compra" aria-label="Información de compra">
-        <div class="info-compra__viendo">
-          <span class="punto-verde"></span>
-          <span data-personas-viendo>20 personas están viendo este producto</span>
-        </div>
+        
 
         <p class="info-compra__eyebrow">Colección Dorada · Recibidor</p>
         <!-- EDITAR: nombre visible del producto en el título principal -->
         <h1 class="info-compra__titulo">Mesa Recibidor Moderna <span class="info-compra__verificado" title="Producto verificado">✔</span></h1>
         <p class="rm-subtitulo">Estructura metálica dorada y tablero de melamina madera nogal. El mueble que hace que tu entrada se vea de revista.</p>
 
-        <a class="info-compra__resenas" href="#resenas">
-          <span class="estrellas">★★★★★</span>
-          <strong>5.0</strong>
-          <span>(128 reseñas)</span>
-        </a>
+        
 
         <!-- EDITAR: precio regular y precio tachado (debe coincidir con js/config.js) -->
         <div class="precio-bloque">
@@ -179,10 +188,7 @@
           <span class="btn-cta-principal__sub">Envío pago contraentrega</span>
         </button>
 
-        <ul class="envio-resumen">
-          <li><span>🏠</span><div><strong>Lima:</strong> delivery · llega hoy mismo</div></li>
-          <li><span>📦</span><div><strong>Provincia:</strong> por Shalom · 1 o 2 días</div></li>
-        </ul>
+        
 
         <!-- EDITAR: 4 características rápidas (ícono + título + detalle) -->
         <div class="caracteristicas-rapidas">
@@ -208,19 +214,8 @@
           </div>
         </div>
 
-        <div class="mej-garantia">
-          <div class="mej-garantia__sello">
-            <span class="mej-garantia__sello-num">30</span>
-            <span class="mej-garantia__sello-txt">DÍAS DE<br />GARANTÍA</span>
-          </div>
-          <div class="mej-garantia__info">
-            <div class="mej-garantia__titulo">🛡️ Compra 100% protegida</div>
-            <ul class="mej-garantia__lista">
-              <li>Si no quedas conforme, te devolvemos tu dinero</li>
-              <li>Pagas contra entrega: recién al recibir el producto</li>
-              <li>Producto original, tal cual las fotos</li>
-            </ul>
-          </div>
+        <div class="rm-chips">
+          <span>💳 Pagas al recibir</span><span>🛡️ Garantía 30 días</span><span>🚚 Envío a todo el Perú</span>
         </div>
 
         <!-- EDITAR: lista de beneficios (ícono + texto) -->
@@ -247,7 +242,8 @@
           </ul>
 
           <div class="recuadro-color">
-            <span class="recuadro-color__label"><i class="recuadro-color__muestra" aria-hidden="true"></i> Melamina del tablero</span>
+            <span class="recuadro-color__label"><i class="recuadro-color__muestra" aria-hidden="true"></i>
+              <span class="recuadro-color__txt">Melamina del tablero<small>Color y diseño amaderado</small></span></span>
             <span class="recuadro-color__valor">MADERA NOGAL</span>
           </div>
 
@@ -272,8 +268,7 @@
     <div class="contenedor">
       <p class="seccion__eyebrow">Sin filtros, sin renders</p>
       <h2 class="seccion__titulo">Así luce en persona</h2>
-      <p class="seccion__sub">Video real del producto. Lo que ves es lo que recibes.</p>
-      <div class="rm-video">
+            <div class="rm-video">
         <video src="assets/video/video-mesa.mp4" poster="assets/video/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video real de la mesa recibidor"></video>
         <span class="rm-video__chip">● Video real</span>
       </div>
@@ -288,21 +283,11 @@
        ============================================================ -->
   <section class="seccion pasos">
     <div class="contenedor">
-      <p class="seccion__eyebrow">Así de fácil</p>
       <h2 class="seccion__titulo">Pides hoy, pagas al recibir</h2>
-      <ol class="pasos__lista">
-        <li class="paso">
-          <span class="paso__num">1</span>
-          <div><strong>Haces tu pedido</strong><span>Completas tus datos en menos de 1 minuto. No pagas nada por adelantado.</span></div>
-        </li>
-        <li class="paso">
-          <span class="paso__num">2</span>
-          <div><strong>Lo confirmamos por WhatsApp</strong><span>Te llevamos a WhatsApp de ventas con tus datos ya escritos y coordinamos la entrega.</span></div>
-        </li>
-        <li class="paso">
-          <span class="paso__num">3</span>
-          <div><strong>Pagas al recibir</strong><span>En Lima, en tu casa. En provincia, en la agencia Shalom al recoger.</span></div>
-        </li>
+      <ol class="pasos__lista rm-pasos">
+        <li class="paso"><span class="paso__num">1</span><strong>Haces tu pedido</strong></li>
+        <li class="paso"><span class="paso__num">2</span><strong>Confirmas por WhatsApp</strong></li>
+        <li class="paso"><span class="paso__num">3</span><strong>Pagas al recibir</strong></li>
       </ol>
     </div>
   </section>
@@ -316,8 +301,7 @@
       <div>
         <p class="seccion__eyebrow">Medidas del producto</p>
         <h2 class="seccion__titulo">Elegante, firme y a la medida de tu entrada</h2>
-        <p class="seccion__sub">Medidas tomadas sobre el producto real.</p>
-        <div class="medidas-cifras">
+                <div class="medidas-cifras">
           <div><strong>80</strong><span>cm de ancho</span></div>
           <div><strong>75</strong><span>cm de alto</span></div>
           <div><strong>18</strong><span>mm de tablero</span></div>
@@ -336,88 +320,23 @@
       <div>
         <p class="seccion__eyebrow">Vista 360°</p>
         <h2 class="seccion__titulo">Detalles que se notan</h2>
-        <ul class="detalles-lista">
-          <li><span>✨</span><div><strong>Marcos dorados en paralelo</strong>Tres líneas metálicas a cada lado que abrazan el tablero: el detalle que todos notan.</div></li>
-          <li><span>🎨</span><div><strong>Doble proceso de pintura</strong>Un dorado parejo y brillante que se mantiene con el uso.</div></li>
-          <li><span>🪵</span><div><strong>Melamina madera nogal</strong>Tablero de 18 mm, cálido a la vista y fácil de limpiar.</div></li>
-          <li><span>⚖️</span><div><strong>Patas niveladoras enroscables</strong>Las giras y la mesa queda pareja, aunque tu piso no lo esté.</div></li>
-        </ul>
+        
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       RESEÑAS + CONFIANZA
-       ============================================================ -->
-  <section class="seccion resenas-sec" id="resenas">
-    <div class="contenedor">
-      <p class="seccion__eyebrow">Opiniones reales</p>
-      <h2 class="seccion__titulo">+1,000 clientes felices en todo el Perú</h2>
-
-      <div class="resumen-confianza">
-        <div class="resumen-confianza__nota">
-          <strong>5.0</strong>
-          <span class="estrellas">★★★★★</span>
-          <span>128 reseñas</span>
-        </div>
-        <div class="tienda-lider">
-          <div class="tienda-lider__header">
-            <span>🏅</span>
-            <span class="tienda-lider__titulo">Tienda Líder Platinum</span>
-          </div>
-          <div class="tienda-lider__subtitulo">¡Uno de los mejores del sitio!</div>
-          <div class="tienda-lider__barra"></div>
-          <div class="tienda-lider__metricas">
-            <div>
-              <div class="tienda-lider__metrica-numero">3,240</div>
-              <div class="tienda-lider__metrica-texto">Ventas en los últimos 60 días</div>
-            </div>
-            <div>
-              <div class="tienda-lider__metrica-numero">👍</div>
-              <div class="tienda-lider__metrica-texto">Brindamos buen servicio</div>
-            </div>
-            <div>
-              <div class="tienda-lider__metrica-numero">📦</div>
-              <div class="tienda-lider__metrica-texto">Entregas rápidas y seguras</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Agrega aquí reseñas REALES de clientes de esta mesa (texto + nombre + ciudad).
-           Las reseñas de la landing anterior se quitaron porque hablaban de otro producto. -->
-    </div>
-  </section>
+  
 
   <!-- ============================================================
        ENVÍOS
        ============================================================ -->
   <section class="seccion envios-sec">
     <div class="contenedor">
-      <p class="seccion__eyebrow">Envíos garantizados a todo el Perú</p>
       <h2 class="seccion__titulo">Llega bien embalada a tu puerta</h2>
-      <p class="seccion__sub">Esquineros de cartón y film transparente en cada envío.</p>
+      
     </div>
 
     <div class="contenedor">
-      <div class="envio-tarjetas">
-        <div class="envio-tarjeta">
-          <span class="envio-tarjeta__icono">🏠</span>
-          <strong>Lima</strong>
-          <span>Delivery S/ 10, pagado contra entrega. Llega el mismo día o al día siguiente.</span>
-        </div>
-        <div class="envio-tarjeta">
-          <span class="envio-tarjeta__icono">📦</span>
-          <strong>Provincia</strong>
-          <span>Por Shalom en 2 a 3 días hábiles. Pagas el producto al recoger en la agencia.</span>
-        </div>
-        <div class="envio-tarjeta">
-          <span class="envio-tarjeta__icono">📲</span>
-          <strong>Seguimiento</strong>
-          <span>Te pasamos el seguimiento de tu pedido por WhatsApp.</span>
-        </div>
-      </div>
-
       <!--
         LOGOS DE COURIERS: dinsides, shalom, olva, marvisur (160x60 px PNG)
         LOGOS DE PAGO: visa, mastercard, amex, yape, plin, bcp, scotiabank, interbank, bbva (100x40 px PNG)
@@ -481,18 +400,6 @@
           <div class="mej-faq__resp">En Lima te llega el mismo día o al día siguiente de haber realizado tu pedido. A provincia, entre 2 y 3 días hábiles vía Shalom. Te pasamos el seguimiento por WhatsApp.</div>
         </details>
         <details class="mej-faq__item">
-          <summary>¿Qué medios de pago aceptan?</summary>
-          <div class="mej-faq__resp">Utilizamos <strong>todos los medios de pago</strong>: Yape, Plin, Transferencia (BCP, Interbank, BBVA, todos los bancos), Tarjeta de crédito con Izipay.</div>
-        </details>
-        <details class="mej-faq__item">
-          <summary>¿El envío tiene costo?</summary>
-          <div class="mej-faq__resp">En <strong>Lima</strong> el delivery cuesta <strong>S/ 10</strong> y lo pagas contraentrega junto con el producto. En <strong>provincia</strong> enviamos por Shalom: pagas el producto contraentrega y el costo del envío lo asumes tú directamente con la agencia.</div>
-        </details>
-        <details class="mej-faq__item">
-          <summary>¿Qué pasa cuando confirmo mi pedido?</summary>
-          <div class="mej-faq__resp">Una vez confirmado, te llevamos a <strong>WhatsApp de ventas</strong> con tus datos ya escritos. Solo presionas <strong>enviar</strong> y nuestro equipo toma tu orden y coordina la entrega contigo.</div>
-        </details>
-        <details class="mej-faq__item">
           <summary>¿Qué medidas tiene?</summary>
           <div class="mej-faq__resp">Mide <strong>80 cm de ancho y 75 cm de alto</strong>. Es la altura ideal para un recibidor: apoyas llaves, una lámpara o decoración a la altura justa.</div>
         </details>
@@ -503,14 +410,6 @@
         <details class="mej-faq__item">
           <summary>¿Se puede nivelar si mi piso está desparejo?</summary>
           <div class="mej-faq__resp">Sí. Trae <strong>patas niveladoras enroscables</strong>: las giras hasta que la mesa quede firme y pareja.</div>
-        </details>
-        <details class="mej-faq__item">
-          <summary>¿En qué ambientes la puedo usar?</summary>
-          <div class="mej-faq__resp">En el <strong>recibidor, la sala, el pasillo o el dormitorio</strong>. Queda muy bien en departamentos, porque decora sin ocupar mucho espacio.</div>
-        </details>
-        <details class="mej-faq__item">
-          <summary>¿Cómo llega el producto?</summary>
-          <div class="mej-faq__resp">Llega <strong>semiarmada y bien protegida</strong> con esquineros y film. La terminas de armar en pocos minutos.</div>
         </details>
         <details class="mej-faq__item">
           <summary>¿Tiene garantía?</summary>

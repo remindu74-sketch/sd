@@ -1,0 +1,107 @@
+/* ============================================================
+   ESTILO OFERTA — colorido y llamativo (nogal + dorado + naranja)
+   Se carga al final: sobreescribe el diseño base.
+   ============================================================ */
+:root{
+  --nogal:#3a2217; --nogal-2:#5a3524; --oro:#f6b91a; --oro-2:#ffd75e;
+  --fuego:#ff4d17; --fuego-2:#ff8a00; --crema:#fff5e2; --rojo:#e4152b;
+}
+body{ background:#fff; color:#241811; }
+
+/* barra superior */
+.anuncio{ background:linear-gradient(90deg,var(--rojo),var(--fuego-2)); color:#fff; font-weight:800; letter-spacing:.02em; }
+
+/* galería */
+.badge-oferta{ background:linear-gradient(135deg,var(--rojo),var(--fuego)); color:#fff; font-weight:900; box-shadow:0 6px 16px rgba(228,21,43,.4); }
+.galeria__sello-peso{ background:var(--oro); color:var(--nogal); box-shadow:0 6px 16px rgba(0,0,0,.25); }
+.galeria__dot.activo{ background:var(--fuego); }
+
+/* alerta stock */
+.alerta-stock__texto{ color:var(--rojo); font-weight:900; }
+.alerta-stock__barra-fondo{ background:#ffe1d6; }
+.alerta-stock__barra-relleno{ background:linear-gradient(90deg,var(--rojo),var(--fuego-2)) !important; }
+
+/* título y subtítulo */
+.info-compra__eyebrow{ color:var(--fuego); font-weight:900; letter-spacing:.14em; }
+.info-compra__titulo{ font-weight:900; font-size:clamp(30px,8.6vw,40px); line-height:1.05; letter-spacing:-.02em; color:var(--nogal); }
+.rm-subtitulo{ font-size:15px; color:#6a5648; }
+
+/* precio */
+.precio-bloque{ background:linear-gradient(135deg,#fff3d1,#ffe3a0); border:2px solid var(--oro); border-radius:20px; padding:16px 18px; box-shadow:0 10px 26px rgba(246,185,26,.35); }
+.precio-actual{ font-weight:900; color:var(--rojo); font-size:clamp(38px,11vw,50px); letter-spacing:-.02em; }
+.precio-tachado{ color:#8b7766; }
+.badge-descuento{ background:var(--rojo); color:#fff; font-weight:900; border-radius:999px; padding:5px 12px; }
+.precio-bloque__nota{ font-weight:800; color:var(--nogal); }
+
+/* botón principal */
+.btn-cta-principal,.barra-fija-inferior__cta{
+  background:linear-gradient(135deg,var(--fuego-2),var(--fuego) 55%,var(--rojo)) !important;
+  color:#fff !important; border:0 !important; border-radius:18px !important; font-weight:900;
+  box-shadow:0 14px 30px rgba(255,77,23,.5), inset 0 2px 0 rgba(255,255,255,.35) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.btn-cta-principal__txt{ font-size:19px; letter-spacing:.01em; }
+.btn-cta-principal__sub{ opacity:.95; font-weight:700; }
+
+/* chips de confianza */
+.rm-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px; }
+.rm-chips span{ background:var(--nogal); color:var(--oro-2); font-weight:800; font-size:13px; padding:9px 14px; border-radius:999px; }
+
+/* características rápidas */
+.caracteristicas-rapidas{ gap:10px; }
+.caracteristica-rapida{ background:#fff; border:2px solid #f3e1b8; border-radius:18px; box-shadow:0 6px 16px rgba(58,34,23,.08); position:relative; overflow:hidden; }
+.caracteristica-rapida::before{ content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg,var(--oro),var(--fuego-2)); }
+.caracteristica-rapida__icono{ background:var(--crema); width:42px; height:42px; border-radius:12px; display:grid; place-items:center; }
+.caracteristica-rapida__titulo{ font-weight:900; color:var(--nogal); }
+
+/* ficha + nogal */
+.ficha{ background:var(--crema); border:2px solid #f3e1b8; border-radius:18px; }
+.ficha__titulo{ font-weight:900; color:var(--nogal); }
+.recuadro-color{ background:#fff; border:2px solid var(--oro); border-radius:16px; }
+.recuadro-color__valor{ background:var(--nogal); color:var(--oro-2); }
+.chip-incluye{ background:#fff; border:1.5px solid #f3e1b8; }
+
+/* secciones */
+.seccion__eyebrow{ color:var(--fuego); font-weight:900; letter-spacing:.14em; }
+.seccion__titulo{ font-weight:900; letter-spacing:-.02em; color:var(--nogal); font-size:clamp(26px,7.4vw,36px); line-height:1.08; }
+
+/* VIDEO — fondo nogal oscuro */
+.rm-video-sec{ background:radial-gradient(120% 80% at 50% 0%,var(--nogal-2),var(--nogal)); color:#fff; padding-top:34px; padding-bottom:34px; }
+.rm-video-sec .seccion__titulo{ color:#fff; }
+.rm-video-sec .seccion__eyebrow{ color:var(--oro-2); }
+.rm-video{ border-radius:22px; border:3px solid var(--oro); box-shadow:0 18px 40px rgba(0,0,0,.45); }
+.rm-video__chip{ background:var(--rojo); color:#fff; font-weight:900; }
+.usos span{ background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,215,94,.5); box-shadow:none; font-weight:700; }
+
+/* PASOS — banda dorada horizontal */
+.pasos{ background:linear-gradient(135deg,var(--oro),var(--oro-2)); padding:30px 0; }
+.pasos .seccion__titulo{ color:var(--nogal); margin-bottom:18px; text-align:center; }
+.rm-pasos{ display:grid !important; grid-template-columns:repeat(3,1fr); gap:10px; list-style:none; margin:0; padding:0; }
+.rm-pasos .paso{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; background:#fff; border-radius:18px; padding:16px 8px; box-shadow:0 8px 18px rgba(58,34,23,.18); }
+.rm-pasos .paso__num{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--fuego-2),var(--rojo)); color:#fff; font-weight:900; font-size:20px; }
+.rm-pasos .paso strong{ font-size:13.5px; line-height:1.2; color:var(--nogal); font-weight:800; }
+
+/* MEDIDAS */
+.medidas-sec{ background:var(--crema); }
+.medidas-cifras > div{ background:var(--nogal); border-radius:18px; box-shadow:0 8px 18px rgba(58,34,23,.25); }
+.medidas-cifras strong{ color:var(--oro-2); font-weight:900; }
+.medidas-cifras span{ color:#f1e3d2; }
+.marco-foto{ border-radius:22px; border:3px solid #fff; box-shadow:0 14px 32px rgba(58,34,23,.25); overflow:hidden; }
+
+/* ENVÍOS */
+.envios-sec{ background:#fff; }
+.logos-bloque__titulo{ color:var(--nogal); font-weight:900; }
+
+/* FAQ */
+.mej-faq{ background:var(--crema); }
+.mej-faq__item{ border:2px solid #f3e1b8; border-radius:16px; background:#fff; }
+.mej-faq__item summary{ font-weight:800; color:var(--nogal); }
+
+/* CTA FINAL */
+.cta-final{ background:linear-gradient(160deg,var(--nogal),#7a3b17 60%,var(--fuego)); color:#fff; }
+.cta-final__titulo{ color:#fff; font-weight:900; }
+.cta-final .precio-actual{ color:var(--oro-2); }
+.cta-final .badge-descuento{ background:var(--oro); color:var(--nogal); }
+.mini-beneficios-footer{ background:var(--nogal); }
+.cta-final .seccion__eyebrow,.cta-final .seccion__eyebrow--claro{color:var(--oro-2)}
+.precio-actual-wrap{flex-wrap:wrap;gap:8px}
