@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0e0c" />
+  <!--
+    ⚠️ IMPORTANTE: estas etiquetas (title, description, og:*) son LEÍDAS
+    POR WHATSAPP/FACEBOOK/REDES directamente del HTML estático — esas
+    plataformas no ejecutan JavaScript, así que NO pueden generarse
+    dinámicamente desde config.js. Si cambias PRODUCTO_NOMBRE o la
+    descripción del producto en js/config.js, TIENES QUE actualizar
+    también estas líneas a mano para que coincidan.
+
+    Después de editar, si compartes el link y sigue saliendo la versión
+    vieja, es por caché de WhatsApp/Facebook — fuerza el refresh en:
+    https://developers.facebook.com/tools/debug/ (pega tu URL → "Scrape Again")
+  -->
+  <title>Mesa Recibidor Moderna con Estructura Dorada | R M Industrias · Pago Contraentrega</title>
+  <meta name="description" content="Mesa recibidor moderna: estructura metálica dorada y tablero acabado tipo madera. 80 cm de ancho × 75 cm de alto. S/ 200. Envío y pago contraentrega a todo el Perú." />
+
+  <!-- Open Graph (para que se vea bien al compartir en redes / WhatsApp) -->
+  <meta property="og:title" content="Mesa Recibidor Moderna — R M Industrias" />
+  <meta property="og:description" content="Estructura dorada y acabado tipo madera. 80 × 75 cm. S/ 200 · Envío y pago contraentrega a todo el Perú." />
+  <meta property="og:image" content="assets/images/producto-hero.jpg" />
+  <meta property="og:type" content="product" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Imagen principal: se pide primero para que el hero cargue rápido -->
+  <link rel="preload" as="image" href="assets/images/galeria-1.webp" type="image/webp" />
+
+  <!-- variables.css (reset + variables base) y checkout-modal.css (formulario)
+       se mantienen; rediseno.css trae todo el estilo nuevo de la página. -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/checkout-modal.css" />
+  <link rel="stylesheet" href="css/rediseno.css" />
+  <link rel="stylesheet" href="css/tema-rm.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       BARRA SUPERIOR (ticker de confianza)
+       ============================================================ -->
+  <div class="anuncio" aria-label="Beneficios">
+    <div class="anuncio__track">
+      <span>💳 Pagas al recibir</span><span>🚚 Envíos a todo el Perú</span><span>✨ Diseño moderno con estructura dorada</span><span>🛡️ Garantía de 30 días</span><span><b class="anuncio__estrellas">★★★★★</b> +1000 clientes satisfechos</span>
+      <span aria-hidden="true">💳 Pagas al recibir</span><span aria-hidden="true">🚚 Envíos a todo el Perú</span><span aria-hidden="true">✨ Diseño moderno con estructura dorada</span><span aria-hidden="true">🛡️ Garantía de 30 días</span><span aria-hidden="true"><b class="anuncio__estrellas">★★★★★</b> +1000 clientes satisfechos</span>
+    </div>
+  </div>
+
+  <!-- ===== CABECERA DE MARCA ===== -->
+  <header class="rm-header">
+    <div class="contenedor rm-header__in">
+      <a class="rm-logo" href="#seccion-producto" aria-label="R M Industrias">
+        <span class="rm-logo__mono">RM</span>
+        <span class="rm-logo__texto">R M <em>Industrias</em></span>
+      </a>
+      <span class="rm-header__sello">Pago contra entrega</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       PRODUCTO (hero)
+       ============================================================ -->
+  <main class="producto contenedor" id="seccion-producto">
+    <div class="producto__grid">
+
+      <!-- ---------------- GALERÍA ----------------
+           Mobile: carrusel deslizable (scroll-snap) con dots.
+           Desktop (≥900px): miniaturas verticales + imagen grande.
+           Lo controla js/landing.js (no cambiar ids/clases/data-indice). -->
+      <section class="galeria" aria-label="Galería de imágenes del producto">
+        <div class="galeria__badges">
+          <span class="badge-oferta">🔥 Súper oferta</span>
+        </div>
+
+        <div class="galeria__principal-wrap">
+          <div class="galeria__miniaturas">
+            <button class="miniatura activa" data-indice="0" aria-label="Ver imagen 1"><img src="assets/images/galeria-1.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura" data-indice="1" aria-label="Ver imagen 2"><img src="assets/images/galeria-2.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura" data-indice="2" aria-label="Ver imagen 3"><img src="assets/images/galeria-3.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura" data-indice="3" aria-label="Ver imagen 4"><img src="assets/images/galeria-4.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5"><img src="assets/images/galeria-5.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6"><img src="assets/images/galeria-6.jpg" alt="" loading="lazy" /></button>
+          </div>
+
+          <!-- Imágenes: assets/images/galeria-1 … galeria-6 (.webp + .jpg de respaldo, 4:5) -->
+          <div class="galeria__carrusel" id="galeria-carrusel">
+            <div class="galeria__slide" data-slide="0">
+              <div class="galeria__sello-peso">ANCHO<strong>80</strong>cm</div>
+              <picture><source srcset="assets/images/galeria-1.webp" type="image/webp" /><img src="assets/images/galeria-1.jpg" alt="Mesa recibidor moderna con estructura dorada, vista en perspectiva" fetchpriority="high" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="1">
+              <picture><source srcset="assets/images/galeria-2.webp" type="image/webp" /><img src="assets/images/galeria-2.jpg" alt="Mesa recibidor con estructura dorada de líneas paralelas, vista frontal en ángulo" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="2">
+              <picture><source srcset="assets/images/galeria-3.webp" type="image/webp" /><img src="assets/images/galeria-3.jpg" alt="Mesa recibidor vista de frente: 80 cm de ancho y 75 cm de alto" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="3">
+              <picture><source srcset="assets/images/galeria-4.webp" type="image/webp" /><img src="assets/images/galeria-4.jpg" alt="Mesa recibidor dorada con tablero acabado tipo madera, vista lateral" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="4">
+              <picture><source srcset="assets/images/galeria-5.webp" type="image/webp" /><img src="assets/images/galeria-5.jpg" alt="Detalle del vértice: marcos dorados sobre el tablero tipo madera" loading="lazy" /></picture>
+            </div>
+            <div class="galeria__slide" data-slide="5">
+              <picture><source srcset="assets/images/galeria-6.webp" type="image/webp" /><img src="assets/images/galeria-6.jpg" alt="Detalle de la estructura metálica dorada de las patas" loading="lazy" /></picture>
+            </div>
+          </div>
+        </div>
+
+        <div class="galeria__dots" id="galeria-dots">
+          <button class="galeria__dot activo" data-indice="0" aria-label="Ir a imagen 1"></button>
+          <button class="galeria__dot" data-indice="1" aria-label="Ir a imagen 2"></button>
+          <button class="galeria__dot" data-indice="2" aria-label="Ir a imagen 3"></button>
+          <button class="galeria__dot" data-indice="3" aria-label="Ir a imagen 4"></button>
+          <button class="galeria__dot" data-indice="4" aria-label="Ir a imagen 5"></button>
+          <button class="galeria__dot" data-indice="5" aria-label="Ir a imagen 6"></button>
+        </div>
+      </section>
+
+      <!-- ---------------- INFO DE COMPRA ---------------- -->
+      <section class="info-compra" aria-label="Información de compra">
+        <div class="info-compra__viendo">
+          <span class="punto-verde"></span>
+          <span data-personas-viendo>20 personas están viendo este producto</span>
+        </div>
+
+        <p class="info-compra__eyebrow">Colección Dorada · Recibidor</p>
+        <!-- EDITAR: nombre visible del producto en el título principal -->
+        <h1 class="info-compra__titulo">Mesa Recibidor <span class="rm-oro">Moderna</span> <span class="info-compra__verificado" title="Producto verificado">✔</span></h1>
+        <p class="rm-subtitulo">Estructura metálica dorada y tablero acabado tipo madera. El mueble que hace que tu entrada se vea de revista.</p>
+
+        <a class="info-compra__resenas" href="#resenas">
+          <span class="estrellas">★★★★★</span>
+          <strong>5.0</strong>
+          <span>(128 reseñas)</span>
+        </a>
+
+        <!-- EDITAR: precio regular y precio tachado (debe coincidir con js/config.js) -->
+        <div class="precio-bloque">
+          <div class="precio-actual-wrap">
+            <span class="precio-actual">S/ 200.00</span>
+            <span class="precio-tachado">S/ 260.00</span>
+            <span class="badge-descuento">-23%</span>
+          </div>
+          <div class="precio-bloque__nota">💳 Pagas al recibir · sin adelantos</div>
+        </div>
+
+        <div class="alerta-stock">
+          <div class="alerta-stock__texto">
+            ⚠️ <span data-stock-texto>¡SOLO QUEDAN 32 UNIDADES!</span>
+          </div>
+          <div class="alerta-stock__barra-fondo">
+            <div class="alerta-stock__barra-relleno" data-stock-barra style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <!-- CTA principal -->
+        <button class="btn-cta-principal" data-abrir-checkout>
+          <span class="btn-cta-principal__txt">🛒 Pedir y pagar al recibir</span>
+          <span class="btn-cta-principal__sub">Envío pago contraentrega</span>
+        </button>
+
+        <ul class="envio-resumen">
+          <li><span>🏠</span><div><strong>Lima:</strong> delivery · llega hoy mismo</div></li>
+          <li><span>📦</span><div><strong>Provincia:</strong> por Shalom · 1 o 2 días</div></li>
+        </ul>
+
+        <!-- EDITAR: 4 características rápidas (ícono + título + detalle) -->
+        <div class="caracteristicas-rapidas">
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">📐</div>
+            <div class="caracteristica-rapida__titulo">80 × 75 cm</div>
+            <div class="caracteristica-rapida__detalle">Ancho × alto</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">✨</div>
+            <div class="caracteristica-rapida__titulo">Estructura dorada</div>
+            <div class="caracteristica-rapida__detalle">Metálica, doble pintura</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">🪵</div>
+            <div class="caracteristica-rapida__titulo">Acabado madera</div>
+            <div class="caracteristica-rapida__detalle">Melamine de 18 mm</div>
+          </div>
+          <div class="caracteristica-rapida">
+            <div class="caracteristica-rapida__icono">⚖️</div>
+            <div class="caracteristica-rapida__titulo">Patas niveladoras</div>
+            <div class="caracteristica-rapida__detalle">Firme en cualquier piso</div>
+          </div>
+        </div>
+
+        <div class="mej-garantia">
+          <div class="mej-garantia__sello">
+            <span class="mej-garantia__sello-num">30</span>
+            <span class="mej-garantia__sello-txt">DÍAS DE<br />GARANTÍA</span>
+          </div>
+          <div class="mej-garantia__info">
+            <div class="mej-garantia__titulo">🛡️ Compra 100% protegida</div>
+            <ul class="mej-garantia__lista">
+              <li>Si no quedas conforme, te devolvemos tu dinero</li>
+              <li>Pagas contra entrega: recién al recibir el producto</li>
+              <li>Producto original, tal cual las fotos</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EDITAR: lista de beneficios (ícono + texto) -->
+        <details class="ficha">
+          <summary class="ficha__titulo">Ver todas las características <span class="ficha__flecha" aria-hidden="true"></span></summary>
+          <ul class="info-compra__beneficios">
+            <li><span class="info-compra__beneficio-icono">📐</span><span>Mide 80 cm de ancho y 75 cm de alto: ideal para recibidores, pasillos y salas</span></li>
+            <li>
+              <span class="info-compra__beneficio-icono">✨</span>
+              <span>
+                <span class="info-compra__beneficio-titulo">Estructura metálica dorada</span>
+                <span class="info-compra__beneficio-sub">Líneas paralelas, sólida y con refuerzo; doble proceso de pintura</span>
+              </span>
+            </li>
+            <li><span class="info-compra__beneficio-icono">🪵</span><span>Tablero de melamine de 18 mm con acabado tipo madera, fácil de limpiar</span></li>
+            <li><span class="info-compra__beneficio-icono">⚖️</span><span>Patas niveladoras enroscables: queda firme aunque tu piso no esté parejo</span></li>
+            <li>
+              <span class="info-compra__beneficio-icono">🔧</span>
+              <span>
+                <span class="info-compra__beneficio-titulo">Semiarmable</span>
+                <span class="info-compra__beneficio-sub">Llega casi lista; la terminas de armar en minutos</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="recuadro-color">
+            <span class="recuadro-color__label"><i class="recuadro-color__muestra" aria-hidden="true"></i> Acabado del tablero</span>
+            <span class="recuadro-color__valor">TIPO MADERA</span>
+          </div>
+
+          <div class="info-compra__incluye">
+            <div class="info-compra__incluye-titulo">Lo que trae tu mesa</div>
+            <div class="info-compra__incluye-chips">
+              <span class="chip-incluye">🪵 Tablero melamine 18 mm acabado madera</span>
+              <span class="chip-incluye">✨ Estructura metálica dorada</span>
+              <span class="chip-incluye">⚖️ Patas niveladoras enroscables</span>
+              <span class="chip-incluye">🔧 Accesorios para armar</span>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       CÓMO COMPRAS (3 pasos)
+       ============================================================ -->
+  <section class="seccion pasos">
+    <div class="contenedor">
+      <p class="seccion__eyebrow">Así de fácil</p>
+      <h2 class="seccion__titulo">Pides hoy, pagas al recibir</h2>
+      <ol class="pasos__lista">
+        <li class="paso">
+          <span class="paso__num">1</span>
+          <div><strong>Haces tu pedido</strong><span>Completas tus datos en menos de 1 minuto. No pagas nada por adelantado.</span></div>
+        </li>
+        <li class="paso">
+          <span class="paso__num">2</span>
+          <div><strong>Lo confirmamos por WhatsApp</strong><span>Te llevamos a WhatsApp de ventas con tus datos ya escritos y coordinamos la entrega.</span></div>
+        </li>
+        <li class="paso">
+          <span class="paso__num">3</span>
+          <div><strong>Pagas al recibir</strong><span>En Lima, en tu casa. En provincia, en la agencia Shalom al recoger.</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AMBIENTES
+       ============================================================ -->
+  <section class="seccion espacios-sec rm-video-sec">
+    <div class="contenedor">
+      <p class="seccion__eyebrow">Sin filtros, sin renders</p>
+      <h2 class="seccion__titulo">Así luce <span class="rm-oro">en persona</span></h2>
+      <p class="seccion__sub">Video real del producto. Lo que ves es lo que recibes.</p>
+      <div class="rm-video">
+        <video src="assets/video/video-mesa.mp4" poster="assets/video/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video real de la mesa recibidor"></video>
+        <span class="rm-video__chip">● Video real</span>
+      </div>
+      <div class="usos">
+        <span>🚪 Recibidor</span><span>🛋️ Sala</span><span>🏢 Departamento</span><span>🪞 Pasillo</span><span>🛏️ Dormitorio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MEDIDAS + DETALLES
+       ============================================================ -->
+  <section class="seccion medidas-sec">
+    <div class="contenedor medidas-sec__grid">
+      <div>
+        <p class="seccion__eyebrow">Medidas del producto</p>
+        <h2 class="seccion__titulo">Elegante, firme y a la medida <span class="rm-oro">de tu entrada</span></h2>
+        <p class="seccion__sub">Medidas tomadas sobre el producto real.</p>
+        <div class="medidas-cifras">
+          <div><strong>80</strong><span>cm de ancho</span></div>
+          <div><strong>75</strong><span>cm de alto</span></div>
+          <div><strong>18</strong><span>mm de tablero</span></div>
+        </div>
+      </div>
+      <!-- Imagen de medidas: assets/images/medidas.jpg (80 cm ancho · 75 cm alto) sobre foto real -->
+      <div class="marco-foto">
+        <picture><source srcset="assets/images/medidas.webp" type="image/webp" /><img src="assets/images/medidas.jpg" alt="Medidas de la mesa recibidor: 80 cm de ancho y 75 cm de alto" loading="lazy" /></picture>
+      </div>
+    </div>
+
+    <div class="contenedor medidas-sec__grid medidas-sec__grid--inv">
+      <div class="marco-foto">
+        <picture><source srcset="assets/images/vista-360.webp" type="image/webp" /><img src="assets/images/vista-360.jpg" alt="Vista 360° con fotos reales: frontal, 3/4, desde arriba, vértice dorado, patas y acabado tipo madera" loading="lazy" /></picture>
+      </div>
+      <div>
+        <p class="seccion__eyebrow">Vista 360°</p>
+        <h2 class="seccion__titulo">Detalles que se notan</h2>
+        <ul class="detalles-lista">
+          <li><span>✨</span><div><strong>Marcos dorados en paralelo</strong>Tres líneas metálicas a cada lado que abrazan el tablero: el detalle que todos notan.</div></li>
+          <li><span>🎨</span><div><strong>Doble proceso de pintura</strong>Un dorado parejo y brillante que se mantiene con el uso.</div></li>
+          <li><span>🪵</span><div><strong>Acabado tipo madera</strong>Tablero de melamine de 18 mm, cálido a la vista y fácil de limpiar.</div></li>
+          <li><span>⚖️</span><div><strong>Patas niveladoras enroscables</strong>Las giras y la mesa queda pareja, aunque tu piso no lo esté.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESEÑAS + CONFIANZA
+       ============================================================ -->
+  <section class="seccion resenas-sec" id="resenas">
+    <div class="contenedor">
+      <p class="seccion__eyebrow">Opiniones reales</p>
+      <h2 class="seccion__titulo">+1,000 clientes felices en todo el Perú</h2>
+
+      <div class="resumen-confianza">
+        <div class="resumen-confianza__nota">
+          <strong>5.0</strong>
+          <span class="estrellas">★★★★★</span>
+          <span>128 reseñas</span>
+        </div>
+        <div class="tienda-lider">
+          <div class="tienda-lider__header">
+            <span>🏅</span>
+            <span class="tienda-lider__titulo">Tienda Líder Platinum</span>
+          </div>
+          <div class="tienda-lider__subtitulo">¡Uno de los mejores del sitio!</div>
+          <div class="tienda-lider__barra"></div>
+          <div class="tienda-lider__metricas">
+            <div>
+              <div class="tienda-lider__metrica-numero">3,240</div>
+              <div class="tienda-lider__metrica-texto">Ventas en los últimos 60 días</div>
+            </div>
+            <div>
+              <div class="tienda-lider__metrica-numero">👍</div>
+              <div class="tienda-lider__metrica-texto">Brindamos buen servicio</div>
+            </div>
+            <div>
+              <div class="tienda-lider__metrica-numero">📦</div>
+              <div class="tienda-lider__metrica-texto">Entregas rápidas y seguras</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agrega aquí reseñas REALES de clientes de esta mesa (texto + nombre + ciudad).
+           Las reseñas de la landing anterior se quitaron porque hablaban de otro producto. -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ENVÍOS
+       ============================================================ -->
+  <section class="seccion envios-sec">
+    <div class="contenedor">
+      <p class="seccion__eyebrow">Envíos garantizados a todo el Perú</p>
+      <h2 class="seccion__titulo">Llega bien embalada <span class="rm-oro">a tu puerta</span></h2>
+      <p class="seccion__sub">Esquineros de cartón y film transparente en cada envío.</p>
+    </div>
+
+    <div class="contenedor">
+      <div class="envio-tarjetas">
+        <div class="envio-tarjeta">
+          <span class="envio-tarjeta__icono">🏠</span>
+          <strong>Lima</strong>
+          <span>Delivery S/ 10, pagado contra entrega. Llega el mismo día o al día siguiente.</span>
+        </div>
+        <div class="envio-tarjeta">
+          <span class="envio-tarjeta__icono">📦</span>
+          <strong>Provincia</strong>
+          <span>Por Shalom en 2 a 3 días hábiles. Pagas el producto al recoger en la agencia.</span>
+        </div>
+        <div class="envio-tarjeta">
+          <span class="envio-tarjeta__icono">📲</span>
+          <strong>Seguimiento</strong>
+          <span>Te pasamos el seguimiento de tu pedido por WhatsApp.</span>
+        </div>
+      </div>
+
+      <!--
+        LOGOS DE COURIERS: dinsides, shalom, olva, marvisur (160x60 px PNG)
+        LOGOS DE PAGO: visa, mastercard, amex, yape, plin, bcp, scotiabank, interbank, bbva (100x40 px PNG)
+      -->
+      <div class="logos-bloque">
+        <div class="logos-bloque__titulo">Trabajamos con</div>
+        <div class="logos-fila">
+          <img src="assets/images/logo-courier-dinsides.png" alt="Dinsides Courier" loading="lazy" />
+          <img src="assets/images/logo-courier-shalom.png" alt="Shalom" loading="lazy" />
+          <img src="assets/images/logo-courier-olva.png" alt="Olva Courier" loading="lazy" />
+          <img src="assets/images/logo-courier-marvisur.png" alt="Expreso Marvisur" loading="lazy" />
+        </div>
+        <div class="logos-bloque__titulo">Medios de pago</div>
+        <div class="logos-fila logos-fila--pagos">
+          <img src="assets/images/logo-pago-visa.png" alt="Visa" loading="lazy" />
+          <img src="assets/images/logo-pago-mastercard.png" alt="Mastercard" loading="lazy" />
+          <img src="assets/images/logo-pago-amex.png" alt="American Express" loading="lazy" />
+          <img src="assets/images/logo-pago-yape.png" alt="Yape" loading="lazy" />
+          <img src="assets/images/logo-pago-plin.png" alt="Plin" loading="lazy" />
+          <img src="assets/images/logo-pago-bcp.png" alt="BCP" loading="lazy" />
+          <img src="assets/images/logo-pago-scotiabank.png" alt="Scotiabank" loading="lazy" />
+          <img src="assets/images/logo-pago-interbank.png" alt="Interbank" loading="lazy" />
+          <img src="assets/images/logo-pago-bbva.png" alt="BBVA" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="beneficios-finales">
+        <div>
+          <div class="beneficio-final__icono">🚚</div>
+          <div class="beneficio-final__titulo">Envíos a todo el Perú</div>
+          <div class="beneficio-final__texto">Llegamos a tu ciudad</div>
+        </div>
+        <div>
+          <div class="beneficio-final__icono">💰</div>
+          <div class="beneficio-final__titulo">Pago contra entrega</div>
+          <div class="beneficio-final__texto">Paga cuando recibes tu pedido</div>
+        </div>
+        <div>
+          <div class="beneficio-final__icono">🛡️</div>
+          <div class="beneficio-final__titulo">Seguro y confiable</div>
+          <div class="beneficio-final__texto">Tu compra está protegida</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ — PREGUNTAS FRECUENTES  (⚠️ editá según tu operación)
+       ============================================================ -->
+  <section class="seccion mej-faq">
+    <div class="contenedor contenedor--angosto">
+      <p class="seccion__eyebrow">¿Tienes dudas?</p>
+      <h2 class="seccion__titulo">Preguntas frecuentes</h2>
+      <div class="mej-faq__lista">
+        <details class="mej-faq__item">
+          <summary>¿Cómo pago? ¿Es seguro?</summary>
+          <div class="mej-faq__resp">Pagas <strong>contra entrega</strong>: recién abonas cuando recibes el producto en tu casa si es en Lima, o en la agencia Shalom al momento del recojo si es en provincia. No pagas nada por adelantado.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Cuánto demora el envío?</summary>
+          <div class="mej-faq__resp">En Lima te llega el mismo día o al día siguiente de haber realizado tu pedido. A provincia, entre 2 y 3 días hábiles vía Shalom. Te pasamos el seguimiento por WhatsApp.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Qué medios de pago aceptan?</summary>
+          <div class="mej-faq__resp">Utilizamos <strong>todos los medios de pago</strong>: Yape, Plin, Transferencia (BCP, Interbank, BBVA, todos los bancos), Tarjeta de crédito con Izipay.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿El envío tiene costo?</summary>
+          <div class="mej-faq__resp">En <strong>Lima</strong> el delivery cuesta <strong>S/ 10</strong> y lo pagas contraentrega junto con el producto. En <strong>provincia</strong> enviamos por Shalom: pagas el producto contraentrega y el costo del envío lo asumes tú directamente con la agencia.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Qué pasa cuando confirmo mi pedido?</summary>
+          <div class="mej-faq__resp">Una vez confirmado, te llevamos a <strong>WhatsApp de ventas</strong> con tus datos ya escritos. Solo presionas <strong>enviar</strong> y nuestro equipo toma tu orden y coordina la entrega contigo.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Qué medidas tiene?</summary>
+          <div class="mej-faq__resp">Mide <strong>80 cm de ancho y 75 cm de alto</strong>. Es la altura ideal para un recibidor: apoyas llaves, una lámpara o decoración a la altura justa.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿De qué material está hecha?</summary>
+          <div class="mej-faq__resp">El tablero es de <strong>melamine de 18 mm con acabado tipo madera</strong>. La estructura es <strong>metálica, color dorado</strong>, con refuerzo y doble proceso de pintura.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Se puede nivelar si mi piso está desparejo?</summary>
+          <div class="mej-faq__resp">Sí. Trae <strong>patas niveladoras enroscables</strong>: las giras hasta que la mesa quede firme y pareja.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿En qué ambientes la puedo usar?</summary>
+          <div class="mej-faq__resp">En el <strong>recibidor, la sala, el pasillo o el dormitorio</strong>. Queda muy bien en departamentos, porque decora sin ocupar mucho espacio.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Cómo llega el producto?</summary>
+          <div class="mej-faq__resp">Llega <strong>semiarmada y bien protegida</strong> con esquineros y film. La terminas de armar en pocos minutos.</div>
+        </details>
+        <details class="mej-faq__item">
+          <summary>¿Tiene garantía?</summary>
+          <div class="mej-faq__resp">Sí, <strong>garantía de 30 días</strong>. Si no quedas conforme, te devolvemos tu dinero.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA FINAL
+       ============================================================ -->
+  <section class="cta-final">
+    <div class="contenedor cta-final__grid">
+      <div class="cta-final__foto">
+        <picture><source srcset="assets/images/producto-hero.webp" type="image/webp" /><img src="assets/images/producto-hero.jpg" alt="Mesa Recibidor Moderna con estructura dorada" loading="lazy" /></picture>
+      </div>
+      <div class="cta-final__info">
+        <p class="seccion__eyebrow seccion__eyebrow--claro">R M Industrias · Súper oferta</p>
+        <h2 class="cta-final__titulo">Dale un toque <span class="rm-oro">de lujo</span> a tu entrada</h2>
+        <div class="precio-actual-wrap precio-actual-wrap--claro">
+          <span class="precio-actual">S/ 200.00</span>
+          <span class="precio-tachado">S/ 260.00</span>
+          <span class="badge-descuento">-23%</span>
+        </div>
+        <button class="btn-cta-principal" data-abrir-checkout>
+          <span class="btn-cta-principal__txt">🛒 Pedir y pagar al recibir</span>
+          <span class="btn-cta-principal__sub">Envío pago contraentrega</span>
+        </button>
+        <p class="cta-final__nota">🔒 Sin adelantos · ✅ Garantía de 30 días</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mini-beneficios-footer">
+    <div class="contenedor">
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🚚 Envíos rápidos a todo el Perú</div>
+        <div class="mini-beneficios-footer__item-texto">A todo el Perú incluso provincia</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">💰 Pago contra entrega</div>
+        <div class="mini-beneficios-footer__item-texto">Paga al recibir tu pedido</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🛡️ Garantía de 30 días</div>
+        <div class="mini-beneficios-footer__item-texto">Si no estás feliz, te devolvemos tu dinero</div>
+      </div>
+      <div>
+        <div class="mini-beneficios-footer__item-titulo">🎧 Atención personalizada</div>
+        <div class="mini-beneficios-footer__item-texto">Te ayudamos por WhatsApp</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="espaciador-barra-fija"></div>
+
+  <!-- ============================================================
+       BARRA FIJA INFERIOR (aparece al hacer scroll)
+       ============================================================ -->
+  <div class="barra-fija-inferior" id="barra-fija-inferior">
+    <div class="contenedor">
+      <div class="barra-fija-inferior__producto">
+        <!-- EDITAR: mismo nombre/precio que arriba en la ficha del producto -->
+        <img src="assets/images/miniatura-barra.jpg" alt="Mesa Recibidor Moderna" loading="lazy" />
+        <div>
+          <div class="barra-fija-inferior__nombre" id="barra-fija-nombre">Mesa Recibidor Moderna</div>
+          <div class="barra-fija-inferior__precio">
+            <strong id="barra-fija-precio">S/ 200.00</strong> <span class="precio-tachado">S/ 260.00</span>
+            <span class="badge-descuento" id="barra-fija-badge">-23%</span>
+          </div>
+        </div>
+      </div>
+      <span class="barra-fija-inferior__stock">🔥 <span data-stock-numero>32</span> unidades</span>
+      <button class="barra-fija-inferior__cta" data-abrir-checkout>
+        Pedir y pagar al recibir
+        <span>Envío pago contraentrega</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL DE CHECKOUT (Lima / Provincia)
+       ⚠️ Mismo HTML que la versión anterior: js/checkout-modal.js
+       depende de estos ids, clases y data-atributos.
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-checkout-overlay">
+    <div class="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="modal-checkout-titulo">
+      <button class="modal-checkout__cerrar" data-cerrar-checkout aria-label="Cerrar formulario">✕</button>
+
+      <!-- ---- Formulario ---- -->
+      <div id="modal-checkout-formulario">
+        <div class="modal-checkout__header">
+          <span class="modal-checkout__header-icono">✅</span>
+          <div>
+            <div class="modal-checkout__titulo" id="modal-checkout-titulo">Completa tus datos</div>
+            <div class="modal-checkout__subtitulo">Paga al recibir tu pedido</div>
+          </div>
+        </div>
+
+        <!-- ===== PASO 1 — elegir Lima o Provincia ===== -->
+        <div id="modal-checkout-paso1" class="paso-envio-full">
+          <div class="paso-envio-full__titulo">¿A dónde enviamos tu pedido?</div>
+          <div class="paso-envio-full__subtitulo">Elige tu destino para continuar con tus datos</div>
+
+          <button class="paso-envio-full__opcion" data-paso1-tipo="lima" type="button">
+            <span class="paso-envio-full__icono">🏠</span>
+            <div class="paso-envio-full__texto">
+              <div class="paso-envio-full__fila-titulo">
+                <span class="paso-envio-full__titulo-opcion">Lima - Paga en casa</span>
+              </div>
+              <div class="paso-envio-full__subtitulo-opcion">Delivery S/ 10 · pagas cuando recibes</div>
+            </div>
+            <span class="paso-envio-full__flecha">›</span>
+          </button>
+
+          <button class="paso-envio-full__opcion" data-paso1-tipo="provincia" type="button">
+            <span class="paso-envio-full__icono">📦</span>
+            <div class="paso-envio-full__texto">
+              <div class="paso-envio-full__fila-titulo">
+                <span class="paso-envio-full__titulo-opcion">Provincia - Envío por Shalom</span>
+              </div>
+              <div class="paso-envio-full__subtitulo-opcion">Envío por Shalom · pagas el producto contraentrega</div>
+            </div>
+            <span class="paso-envio-full__flecha">›</span>
+          </button>
+
+          <div class="paso-envio-full__confianza">🔒 Pagas al recibir · ✅ Garantía de 30 días</div>
+        </div>
+
+        <!-- ===== Resto del formulario: aparece DESPUÉS de elegir Lima/Provincia ===== -->
+        <div id="modal-checkout-resto">
+        <div class="modal-checkout__grid">
+          <!-- Columna izquierda: formulario -->
+          <div>
+            <div class="selector-envio-mini">
+              <span class="selector-envio-mini__label">Destino:</span>
+              <div class="selector-envio">
+                <button class="selector-envio__opcion activa" data-tipo-envio="lima" type="button">
+                  <span class="selector-envio__icono">🏠</span>
+                  <div>
+                    <div class="selector-envio__titulo">Lima - Paga en casa</div>
+                    <div class="selector-envio__subtitulo">Delivery S/ 10 · pagas cuando recibes</div>
+                  </div>
+                </button>
+                <button class="selector-envio__opcion" data-tipo-envio="provincia" type="button">
+                  <span class="selector-envio__icono">📦</span>
+                  <div>
+                    <div class="selector-envio__titulo">Provincia - Envío por Shalom</div>
+                    <div class="selector-envio__subtitulo">Envío por Shalom · pagas el producto contraentrega</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="modal-paso">
+              <span class="modal-paso__numero">2</span>
+              <span id="modal-checkout-titulo-paso2">Ingresa tus datos de entrega</span>
+            </div>
+
+            <!-- ===== Campos: ENVÍO A LIMA ===== -->
+            <div data-seccion-envio="lima" class="activa">
+              <div class="campo">
+                <label for="campo-nombre-lima">Nombre completo</label>
+                <input type="text" id="campo-nombre-lima" placeholder="Ej: Juan Pérez" autocomplete="name" />
+                <span class="campo__error-texto" data-error-de="campo-nombre-lima"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-whatsapp-lima">WhatsApp</label>
+                <input type="tel" id="campo-whatsapp-lima" placeholder="Ej: 912 345 678" autocomplete="tel" inputmode="tel" />
+                <span class="campo__error-texto" data-error-de="campo-whatsapp-lima"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-distrito">Distrito</label>
+                <input type="text" id="campo-distrito" placeholder="Ej: Los Olivos" />
+                <span class="campo__error-texto" data-error-de="campo-distrito"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-direccion">Dirección exacta</label>
+                <input type="text" id="campo-direccion" placeholder="Ej: Av. Los Próceres 123, Urb. Los Jardines" autocomplete="street-address" />
+                <span class="campo__error-texto" data-error-de="campo-direccion"></span>
+
+                <!-- Mapa de ubicación de entrega (opcional pero recomendado) -->
+                <div class="mapa-entrega">
+                  <div class="mapa-entrega__barra">
+                    <input type="text" id="mapa-buscar" class="mapa-entrega__buscar"
+                           placeholder="🔎 Busca tu calle o distrito (ej: Risso, Lince)" />
+                    <button type="button" id="mapa-btn-buscar" class="mapa-entrega__btn-buscar">Buscar</button>
+                  </div>
+                  <ul id="mapa-resultados" class="mapa-entrega__resultados" style="display:none;"></ul>
+                  <div id="mapa-leaflet" class="mapa-entrega__mapa"></div>
+                  <div class="mapa-entrega__pie">
+                    <button type="button" id="btn-ubicacion-gps" class="mapa-entrega__gps">
+                      📍 Mi ubicación actual
+                    </button>
+                    <button type="button" id="btn-confirmar-ubicacion" class="mapa-entrega__confirmar">
+                      ✓ Confirmar ubicación
+                    </button>
+                  </div>
+                  <div id="mapa-estado" class="mapa-entrega__estado">📍 Arrastra el pin justo a tu puerta y toca Confirmar</div>
+                </div>
+                <span class="campo__ayuda">1) Busca tu calle o distrito para acercarte. 2) Arrastra el pin al número exacto de tu puerta. El número de casa lo escribes arriba en “Dirección exacta”.</span>
+              </div>
+            </div>
+
+            <!-- ===== Campos: ENVÍO A PROVINCIA ===== -->
+            <div data-seccion-envio="provincia">
+              <div class="campo">
+                <label for="campo-nombre-provincia">Nombre completo</label>
+                <input type="text" id="campo-nombre-provincia" placeholder="Ej: Juan Pérez" autocomplete="name" />
+                <span class="campo__error-texto" data-error-de="campo-nombre-provincia"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-dni">DNI</label>
+                <input type="text" id="campo-dni" placeholder="Ej: 12345678" inputmode="numeric" maxlength="8" />
+                <span class="campo__error-texto" data-error-de="campo-dni"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-whatsapp-provincia">WhatsApp</label>
+                <input type="tel" id="campo-whatsapp-provincia" placeholder="Ej: 912 345 678" autocomplete="tel" inputmode="tel" />
+                <span class="campo__error-texto" data-error-de="campo-whatsapp-provincia"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-departamento">Departamento</label>
+                <select id="campo-departamento">
+                  <option value="">Ej: Arequipa</option>
+                  <option>Amazonas</option>
+                  <option>Áncash</option>
+                  <option>Apurímac</option>
+                  <option>Arequipa</option>
+                  <option>Ayacucho</option>
+                  <option>Cajamarca</option>
+                  <option>Cusco</option>
+                  <option>Huancavelica</option>
+                  <option>Huánuco</option>
+                  <option>Ica</option>
+                  <option>Junín</option>
+                  <option>La Libertad</option>
+                  <option>Lambayeque</option>
+                  <option>Loreto</option>
+                  <option>Madre de Dios</option>
+                  <option>Moquegua</option>
+                  <option>Pasco</option>
+                  <option>Piura</option>
+                  <option>Puno</option>
+                  <option>San Martín</option>
+                  <option>Tacna</option>
+                  <option>Tumbes</option>
+                  <option>Ucayali</option>
+                </select>
+                <span class="campo__error-texto" data-error-de="campo-departamento"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-ciudad-destino">Ciudad / Destino</label>
+                <input type="text" id="campo-ciudad-destino" placeholder="Ej: Arequipa, Cusco, Trujillo" />
+                <span class="campo__error-texto" data-error-de="campo-ciudad-destino"></span>
+              </div>
+              <div class="campo">
+                <label for="campo-sede-shalom">Sede de Shalom más cercana a tu domicilio</label>
+                <input type="text" id="campo-sede-shalom" placeholder="Ej: Shalom Arequipa, Shalom Cusco, Shalom Trujillo" />
+                <span class="campo__error-texto" data-error-de="campo-sede-shalom"></span>
+              </div>
+
+              <div class="aviso-shalom">
+                <span class="aviso-shalom__icono">ℹ️</span>
+                <div>
+                  <div class="aviso-shalom__titulo">Tu pedido será enviado por Shalom.</div>
+                  <div class="aviso-shalom__texto">Indica la sede de Shalom más cercana a tu domicilio para coordinar la entrega.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: resumen -->
+          <div class="resumen-pedido">
+            <img src="assets/images/producto-hero.jpg" alt="Mesa Recibidor Moderna" class="resumen-pedido__producto-img" loading="lazy" />
+            <div class="resumen-pedido__nombre" id="resumen-producto-nombre">Mesa Recibidor Moderna</div>
+            <div class="resumen-pedido__precio" id="resumen-producto-precio-unitario">S/ 200.00</div>
+
+            <div class="resumen-pedido__titulo">Resumen de tu pedido</div>
+            <div class="resumen-pedido__linea">
+              <span id="resumen-linea-producto-cantidad">Mesa Recibidor Moderna (1 unidad)</span>
+              <span id="resumen-linea-producto-precio">S/ 200.00</span>
+            </div>
+            <div class="resumen-pedido__linea" id="resumen-linea-envio">
+              <span id="resumen-linea-envio-label">Delivery (Lima)</span>
+              <span id="resumen-linea-envio-texto">S/ 10.00</span>
+            </div>
+
+            <div class="resumen-pedido__total">
+              <span class="resumen-pedido__total-label">Total a pagar</span>
+              <span class="resumen-pedido__total-valor" id="resumen-total-valor">S/ 200.00</span>
+            </div>
+
+            <div class="resumen-pedido__garantias">
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">💳</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Pago contra entrega</span>
+                  <span class="resumen-pedido__garantia-texto">Paga cuando recibas tu pedido</span>
+                </div>
+              </div>
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">🚚</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Envíos a todo el Perú</span>
+                  <span class="resumen-pedido__garantia-texto">Lima con delivery · provincia por Shalom</span>
+                </div>
+              </div>
+              <div class="resumen-pedido__garantia">
+                <span class="resumen-pedido__garantia-icono">✅</span>
+                <div>
+                  <span class="resumen-pedido__garantia-titulo">Garantía de satisfacción</span>
+                  <span class="resumen-pedido__garantia-texto">Si no estás feliz, te devolvemos tu dinero</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-confirmar-pedido" id="btn-confirmar-pedido">
+          <span>✅ CONFIRMAR PEDIDO</span>
+          <span class="btn-confirmar-pedido__sub">Te llevaremos a WhatsApp de ventas para tomar tu orden</span>
+        </button>
+
+        <div class="aviso-whatsapp-confirmar">
+          <span>💬</span>
+          <p>Al confirmar, serás redirigido a <strong>WhatsApp de ventas</strong> con tus datos ya escritos. Solo presiona <strong>enviar</strong> para que tomemos tu orden.</p>
+        </div>
+
+        <div class="modal-checkout__privacidad">
+          🔒 Tus datos están 100% seguros y protegidos.
+        </div>
+        </div><!-- /#modal-checkout-resto -->
+      </div>
+
+      <!-- ---- Pantalla de éxito ---- -->
+      <div class="modal-checkout__exito" id="modal-checkout-exito">
+        <div class="modal-checkout__exito-icono">✓</div>
+        <div class="modal-checkout__exito-titulo">¡Pedido confirmado!</div>
+        <div class="modal-checkout__exito-texto">
+          Tu código de pedido es <strong id="exito-codigo-pedido">—</strong>.<br />
+          Te redirigimos a <strong>WhatsApp de ventas</strong> con todos tus datos: solo presiona <strong>enviar</strong> para que tomemos tu orden.
+          Si no se abrió solo, usa el botón verde de aquí abajo.
+        </div>
+        <a href="#" id="btn-exito-whatsapp" target="_blank" rel="noopener" class="modal-checkout__exito-whatsapp">
+          Enviar mi pedido por WhatsApp
+        </a>
+        <button type="button" class="modal-checkout__exito-cerrar" data-cerrar-checkout>Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS (sin cambios)
+       ============================================================ -->
+  <script src="js/config.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script src="js/pixels.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/checkout-modal.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/carrusel-clientes.js"></script>
+</body>
+</html>

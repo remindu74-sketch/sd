@@ -1,0 +1,70 @@
+/**
+ * ============================================================
+ * CONFIGURACIÓN DEL PROYECTO — Mesa Recibidor Moderna (R M Industrias)
+ * ============================================================
+ * Esta landing NO usa base de datos (no hay Supabase).
+ * Al confirmar el pedido:
+ *   1. El pedido se guarda localmente en el navegador (respaldo).
+ *   2. Se abre WhatsApp de la TIENDA con TODOS los datos del
+ *      cliente ya escritos en el mensaje. El cliente decide si
+ *      lo envía o no — ninguna web puede enviarlo sola.
+ *
+ * Este es el ÚNICO archivo que necesitas editar para los datos
+ * del producto y del WhatsApp. Si cambias el nombre o el precio
+ * aquí, recuerda también actualizar el <title> y las etiquetas
+ * og:* en index.html (esas las lee WhatsApp/Facebook y no pueden
+ * generarse con JavaScript).
+ * ============================================================
+ */
+
+const CONFIG = {
+
+  // ----------------------------------------------------------
+  // 1. WHATSAPP DE LA TIENDA
+  // ----------------------------------------------------------
+  // Número donde llegarán los pedidos.
+  // Formato: código de país + número, SIN "+", espacios ni guiones.
+  WHATSAPP_NUMERO: "51910348114",
+
+  // Nombre de la tienda (aparece en el mensaje de WhatsApp)
+  TIENDA_NOMBRE: "R M Industrias",
+
+  // ----------------------------------------------------------
+  // 2. PRODUCTO Y PRECIO
+  // ----------------------------------------------------------
+  // Se vende de a una sola unidad, a precio único (sin descuento
+  // por cantidad y sin variantes de color).
+  // Precios actuales. Si los cambias, actualiza
+  // también los "S/ 200.00" y "S/ 260.00" que aparecen en index.html
+  // (el % de descuento de la barra fija se calcula solo).
+  PRODUCTO_NOMBRE: "Mesa Recibidor Moderna",
+  PRECIO_REGULAR: 200.00,
+  PRECIO_TACHADO: 260.00,
+
+  // ----------------------------------------------------------
+  // 3. COSTO DE DELIVERY
+  // ----------------------------------------------------------
+  // LIMA: delivery de S/ 10, se suma al total y se paga contraentrega.
+  // PROVINCIA: no se suma nada al desglose; el cliente paga su propio
+  // envío con Shalom y el producto va contraentrega.
+  COSTO_ENVIO_LIMA: 10.00,
+
+  // ----------------------------------------------------------
+  // 4. OPCIONES DEL CHECKOUT
+  // ----------------------------------------------------------
+  // Abrir WhatsApp automáticamente al confirmar el pedido.
+  // El cliente siempre tiene que tocar "enviar" en WhatsApp: eso
+  // no se puede saltar. Esta opción solo controla si el chat se
+  // le abre solo o si tiene que tocar el botón verde de la
+  // pantalla de éxito.
+  ABRIR_WHATSAPP_AUTOMATICO: true,
+
+  // ----------------------------------------------------------
+  // 5. ANALYTICS / TRACKING (opcional)
+  // ----------------------------------------------------------
+  // Déjalos vacíos ("") si todavía no los usas.
+  META_PIXEL_ID: "",
+  // Pega aquí el ID del pixel de TikTok de ESTE producto (ej: "C1234ABCD5678EFG").
+  TIKTOK_PIXEL_ID: "",
+
+};

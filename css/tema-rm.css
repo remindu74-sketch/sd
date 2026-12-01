@@ -1,0 +1,563 @@
+/* ============================================================
+   TEMA "NOIR & GOLD" — R M Industrias
+   ------------------------------------------------------------
+   Estética de lujo moderno pensada para la mesa recibidor:
+   negro profundo + dorado champán + marfil, títulos en Playfair
+   Display y texto en Manrope. Se carga al final y no toca la
+   lógica (ids, data-* y JS intactos).
+   Para volver al diseño anterior, quita el <link> a este archivo.
+   ============================================================ */
+
+:root {
+  --arena: #f7f3ec;          /* marfil */
+  --arena-2: #efe6d8;
+  --papel: #ffffff;
+  --carbon: #0f0e0c;         /* negro profundo */
+  --carbon-2: #1b1915;
+  --tinta: #15130f;
+  --tinta-2: #5d554a;
+  --tinta-3: #928878;
+  --madera: #b8892f;         /* dorado para acentos de texto */
+  --madera-claro: #ecdcb8;
+  --linea: #e9dfcd;
+  --oferta: #b93a2a;
+  --estrella: #d5a443;
+
+  --oro-1: #f6e3a8;
+  --oro-2: #dcb460;
+  --oro-3: #b48728;
+  --oro-grad: linear-gradient(135deg, var(--oro-1) 0%, var(--oro-2) 45%, var(--oro-3) 100%);
+  --oro-texto: linear-gradient(100deg, #b48728 0%, #e2bd67 40%, #f6e3a8 55%, #c59a3c 100%);
+
+  --cta: #dcb460;
+  --cta-hover: #e8c574;
+  --cta-sombra: rgba(180, 135, 40, .38);
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-texto: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --sombra-suave: 0 1px 2px rgba(15, 14, 12, .05), 0 10px 28px rgba(15, 14, 12, .07);
+  --sombra-media: 0 2px 6px rgba(15, 14, 12, .06), 0 22px 48px rgba(15, 14, 12, .14);
+
+  --color-naranja: #b48728;
+  --color-naranja-hover: #9a7020;
+  --color-naranja-claro: #faf1dc;
+  --color-texto: var(--tinta);
+  --color-texto-secundario: var(--tinta-2);
+  --color-texto-tenue: var(--tinta-3);
+  --color-borde: var(--linea);
+  --color-fondo-gris: var(--arena);
+  --color-rojo: var(--oferta);
+  --font-principal: var(--font-texto);
+}
+
+body { background: var(--arena); font-family: var(--font-texto); }
+
+/* Texto dorado degradado para resaltar palabras clave */
+.rm-oro {
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------
+   ANUNCIO + CABECERA
+   ------------------------------------------------------------ */
+.anuncio {
+  background: var(--carbon);
+  color: var(--oro-1);
+  border-bottom: 1px solid rgba(220, 180, 96, .25);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.anuncio__estrellas { color: var(--oro-2); }
+
+.rm-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 14, 12, .94);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border-bottom: 1px solid rgba(220, 180, 96, .22);
+}
+.rm-header__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+}
+.rm-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.rm-logo__mono {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--oro-2);
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: .02em;
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  box-shadow: inset 0 0 0 3px rgba(220, 180, 96, .08);
+}
+.rm-logo__texto {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .01em;
+}
+.rm-logo__texto em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--oro-2);
+}
+.rm-header__sello {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--carbon);
+  background: var(--oro-grad);
+  padding: 8px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  .rm-logo__texto { font-size: 17px; }
+  .rm-header__sello { font-size: 10.5px; padding: 7px 10px; }
+}
+
+/* ------------------------------------------------------------
+   GALERÍA
+   ------------------------------------------------------------ */
+.galeria__carrusel { background: var(--arena-2); }
+.badge-oferta {
+  background: var(--carbon);
+  color: var(--oro-1);
+  border: 1px solid rgba(220, 180, 96, .55);
+  box-shadow: 0 8px 20px rgba(15, 14, 12, .3);
+  letter-spacing: .08em;
+}
+.galeria__sello-peso {
+  background: var(--oro-grad);
+  color: var(--carbon);
+  border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 10px 24px rgba(15, 14, 12, .25);
+  font-weight: 800;
+}
+.galeria__sello-peso strong { font-family: var(--font-display); font-size: 26px; }
+.galeria__dot { background: #d9ccb4; }
+.galeria__dot.activo { background: var(--oro-3); }
+@media (min-width: 900px) {
+  .galeria__carrusel { border-radius: var(--r-lg); box-shadow: var(--sombra-media); }
+  .miniatura { border-radius: 12px; overflow: hidden; border: 2px solid transparent; }
+  .miniatura.activa { border-color: var(--oro-2); box-shadow: 0 0 0 3px rgba(220, 180, 96, .25); }
+  .galeria { position: sticky; top: 84px; }
+  .producto__grid { align-items: start; }
+}
+
+/* ------------------------------------------------------------
+   FICHA DE COMPRA
+   ------------------------------------------------------------ */
+.info-compra__viendo { background: #eaf6ee; }
+.info-compra__eyebrow,
+.seccion__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--oro-3);
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.info-compra__eyebrow::before,
+.seccion__eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  background: var(--oro-grad);
+}
+.info-compra__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 10vw, 58px);
+  line-height: .98;
+  letter-spacing: -0.015em;
+}
+.info-compra__verificado { background: var(--oro-grad); color: var(--carbon); }
+.rm-subtitulo {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--tinta-2);
+  max-width: 520px;
+}
+
+/* Precio: tarjeta negra con dorado */
+.precio-bloque {
+  position: relative;
+  background: var(--carbon);
+  color: #fff;
+  border: 1px solid rgba(220, 180, 96, .35);
+  box-shadow: 0 18px 40px rgba(15, 14, 12, .22);
+  overflow: hidden;
+}
+.precio-bloque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(220, 180, 96, .18), transparent 60%);
+  pointer-events: none;
+}
+.precio-bloque .precio-actual {
+  font-family: var(--font-display);
+  font-size: 44px;
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.precio-bloque .precio-tachado { color: #9d9384; }
+.precio-bloque__nota { color: #8fd6ab; }
+.badge-descuento { background: var(--oferta); border-radius: 999px; padding: 4px 10px; }
+
+.alerta-stock { background: #fff8ee; border-color: #f1dfc0; }
+.alerta-stock__texto { color: #9a5b12; }
+.alerta-stock__barra-fondo { background: #f3e5cb; }
+.alerta-stock__barra-relleno { background: var(--oro-grad); }
+
+/* ------------------------------------------------------------
+   BOTONES DE COMPRA: dorado + brinco sutil constante
+   ------------------------------------------------------------ */
+.btn-cta-principal,
+.barra-fija-inferior__cta,
+.btn-confirmar-pedido {
+  position: relative;
+  overflow: hidden;
+  background: var(--oro-grad);
+  color: var(--carbon);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 12px 26px var(--cta-sombra), inset 0 1px 0 rgba(255, 255, 255, .6);
+  animation: rm-brinco 2.8s cubic-bezier(.28, .84, .42, 1) infinite;
+  will-change: transform;
+}
+.btn-cta-principal:hover,
+.barra-fija-inferior__cta:hover,
+.btn-confirmar-pedido:hover {
+  background: linear-gradient(135deg, #fbecc0 0%, #e6c071 45%, #c09134 100%);
+}
+.btn-cta-principal__txt {
+  font-family: var(--font-texto);
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.btn-cta-principal__sub { font-weight: 700; color: rgba(15, 14, 12, .72); opacity: 1; }
+.barra-fija-inferior__cta span { color: rgba(15, 14, 12, .72); opacity: 1; font-weight: 700; }
+
+/* brillo que cruza el botón */
+.btn-cta-principal::after,
+.barra-fija-inferior__cta::after,
+.btn-confirmar-pedido::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: skewX(-20deg);
+  animation: rm-brillo 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* El brinco: quieto la mayor parte del tiempo, un salto corto
+   con un pequeño rebote, sincronizado con el brillo. */
+@keyframes rm-brinco {
+  0%, 62%, 100% { transform: translateY(0); }
+  70% { transform: translateY(-7px); }
+  78% { transform: translateY(0); }
+  84% { transform: translateY(-2.5px); }
+  90% { transform: translateY(0); }
+}
+@keyframes rm-brillo {
+  0%, 60% { left: -70%; }
+  85%, 100% { left: 130%; }
+}
+.btn-cta-principal:active,
+.barra-fija-inferior__cta:active { animation-play-state: paused; transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta-principal, .barra-fija-inferior__cta, .btn-confirmar-pedido,
+  .btn-cta-principal::after, .barra-fija-inferior__cta::after, .btn-confirmar-pedido::after {
+    animation: none;
+  }
+}
+
+.envio-resumen li > span { background: var(--carbon); }
+
+/* Características */
+.caracteristica-rapida {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-md);
+  box-shadow: var(--sombra-suave);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.caracteristica-rapida:hover { transform: translateY(-2px); border-color: var(--oro-2); }
+.caracteristica-rapida__icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--carbon);
+  box-shadow: inset 0 0 0 1.5px rgba(220, 180, 96, .6);
+}
+.caracteristica-rapida__titulo { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+
+/* Garantía */
+.mej-garantia {
+  background: var(--carbon);
+  border: 1px solid rgba(220, 180, 96, .35);
+}
+.mej-garantia__sello { border-color: var(--oro-2); }
+.mej-garantia__sello-num {
+  font-family: var(--font-display);
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mej-garantia__titulo { color: var(--oro-1); }
+
+.ficha { border: 1px solid var(--linea); }
+.ficha__titulo { font-family: var(--font-display); font-size: 18px; }
+.info-compra__beneficio-icono { background: var(--carbon); }
+.recuadro-color__muestra { background: linear-gradient(135deg, #8a4f2c, #5e3219); }
+.chip-incluye { border-color: var(--linea); background: var(--arena); }
+
+/* ------------------------------------------------------------
+   SECCIONES
+   ------------------------------------------------------------ */
+.seccion { padding-top: 64px; padding-bottom: 64px; }
+.seccion__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 7.6vw, 50px);
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+.seccion__eyebrow--claro { color: var(--oro-2); }
+
+/* Pasos */
+.pasos { background: var(--papel); }
+.paso { background: var(--arena); border: 1px solid var(--linea); }
+.paso__num {
+  background: var(--carbon);
+  font-family: var(--font-display);
+  color: var(--oro-2);
+  border: 1px solid rgba(220, 180, 96, .5);
+}
+
+/* Video real: sección oscura */
+.rm-video-sec {
+  background: var(--carbon);
+  color: #fff;
+}
+.rm-video-sec .seccion__titulo { color: #fff; }
+.rm-video-sec .seccion__sub { color: #b9b0a2; }
+.rm-video {
+  position: relative;
+  margin-top: 24px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid rgba(220, 180, 96, .35);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.rm-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rm-video__chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 14, 12, .75);
+  backdrop-filter: blur(6px);
+  color: #ff6b5b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.rm-video-sec .usos span {
+  background: var(--carbon-2);
+  color: #f1e7d4;
+  border: 1px solid rgba(220, 180, 96, .3);
+  box-shadow: none;
+}
+@media (min-width: 900px) {
+  .rm-video { max-width: 960px; margin-left: auto; margin-right: auto; }
+  .rm-video-sec .contenedor { text-align: center; }
+  .rm-video-sec .usos { justify-content: center; }
+}
+
+/* Medidas + detalles */
+.medidas-sec { background: var(--arena); }
+.medidas-cifras div {
+  background: var(--carbon);
+  border: 1px solid rgba(220, 180, 96, .3);
+}
+.medidas-cifras strong {
+  font-family: var(--font-display);
+  font-size: 40px;
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.medidas-cifras span { color: #c7bdae; }
+.marco-foto {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--linea);
+  box-shadow: 14px 14px 0 -1px var(--arena-2), 14px 14px 0 0 var(--oro-2), var(--sombra-media);
+}
+.detalles-lista li > span {
+  background: var(--carbon);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(220, 180, 96, .6);
+}
+.detalles-lista strong { font-family: var(--font-display); font-size: 17px; }
+
+/* Reseñas / confianza */
+.resenas-sec { background: var(--papel); }
+.resumen-confianza__nota,
+.tienda-lider { background: var(--arena); border: 1px solid var(--linea); box-shadow: none; }
+.resumen-confianza__nota strong { font-family: var(--font-display); }
+.tienda-lider__barra { background: var(--oro-grad); }
+.tienda-lider__metrica-numero { font-family: var(--font-display); }
+@media (min-width: 900px) {
+  .resumen-confianza { grid-template-columns: 1fr 1.4fr; }
+}
+
+/* Envíos */
+.envios-sec { background: var(--arena); }
+.envio-tarjeta { background: var(--papel); border: 1px solid var(--linea); }
+.envio-tarjeta__icono { background: var(--carbon); }
+.envio-tarjeta strong { font-family: var(--font-display); font-size: 18px; }
+
+/* FAQ */
+.mej-faq { background: var(--papel); }
+.mej-faq__item { background: var(--arena); box-shadow: none; border: 1px solid var(--linea); }
+.mej-faq__item[open] { border-color: var(--oro-2); background: #fffaf0; }
+.mej-faq__item summary::after { background: var(--carbon); color: var(--oro-2); }
+
+/* CTA final */
+.cta-final {
+  background:
+    radial-gradient(90% 70% at 85% 10%, rgba(220, 180, 96, .16), transparent 60%),
+    var(--carbon);
+}
+.cta-final__titulo { font-family: var(--font-display); font-weight: 800; }
+.cta-final__foto img,
+.cta-final__foto { border-radius: var(--r-lg); }
+.cta-final__foto { border: 1px solid rgba(220, 180, 96, .4); overflow: hidden; }
+.precio-actual-wrap--claro .precio-actual {
+  font-family: var(--font-display);
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mini-beneficios-footer { background: #0a0908; border-top: 1px solid rgba(220, 180, 96, .18); }
+.mini-beneficios-footer__item-titulo { color: var(--oro-1); }
+
+/* Barra fija */
+.barra-fija-inferior {
+  background: rgba(15, 14, 12, .95);
+  border-top: 1px solid rgba(220, 180, 96, .35);
+  color: #fff;
+}
+.barra-fija-inferior__nombre { color: #fff; }
+.barra-fija-inferior__precio strong {
+  font-family: var(--font-display);
+  background: var(--oro-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.barra-fija-inferior__producto img { border: 1px solid rgba(220, 180, 96, .5); }
+
+/* ------------------------------------------------------------
+   CHECKOUT: destino como tarjeta + acentos dorados
+   ------------------------------------------------------------ */
+.modal-overlay--tarjeta.abierto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-checkout.modal-checkout--tarjeta {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  border-radius: 22px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .4);
+  animation: rm-tarjeta .25s ease;
+}
+@keyframes rm-tarjeta {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal-checkout--tarjeta .modal-checkout__cerrar { position: absolute; top: 14px; right: 14px; }
+.modal-checkout--tarjeta .paso-envio-full { min-height: 0; padding: 18px 0 6px; }
+@media (min-width: 760px) {
+  .modal-checkout.modal-checkout--tarjeta { max-width: 720px; padding: 28px 34px 30px; }
+}
+.paso-envio-full__titulo { font-family: var(--font-display); font-weight: 800; }
+.paso-envio-full__opcion:hover {
+  border-color: var(--oro-2);
+  box-shadow: 0 10px 24px rgba(180, 135, 40, .16);
+}
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--oro-3);
+  box-shadow: 0 0 0 3px rgba(220, 180, 96, .3);
+  outline: none;
+}
+.btn-confirmar-pedido { font-weight: 800; }
+
+/* Ajustes mobile */
+.rm-logo__texto { white-space: nowrap; }
+@media (max-width: 480px) {
+  .rm-logo__texto { font-size: 18px; }
+  .rm-logo__mono { width: 34px; height: 34px; font-size: 15px; }
+  .rm-header__sello { font-size: 10.5px; padding: 7px 11px; letter-spacing: .04em; }
+  .marco-foto {
+    margin-right: 8px;
+    box-shadow: 8px 8px 0 -1px var(--arena-2), 8px 8px 0 0 var(--oro-2), var(--sombra-media);
+  }
+}
