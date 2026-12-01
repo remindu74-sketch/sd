@@ -1,0 +1,153 @@
+/* ============================================================
+   ESTILO ATELIER — diseño que sale del producto
+   Mueble de entrada = madera nogal + latón dorado.
+   Fondo textura nogal real, titulares serif, el motivo de las
+   3 líneas doradas paralelas de la mesa como divisor.
+   ============================================================ */
+:root{
+  --cafe:#1d120c; --nogal:#46281a; --nogal-2:#6b4129;
+  --laton:#c8962e; --laton-2:#e8bd5f; --laton-osc:#8c6416;
+  --marfil:#faf5ea; --piedra:#efe6d3; --tinta:#21160f; --tinta-2:#5d4a3c;
+  --serif:'Playfair Display','Lora',Georgia,serif;
+  --lineas:repeating-linear-gradient(90deg,var(--laton) 0 3px,transparent 3px 10px);
+  --textura:linear-gradient(rgba(29,18,12,.62),rgba(29,18,12,.62)),url("../assets/images/textura-nogal.jpg");
+}
+body{ background:var(--marfil); color:var(--tinta); }
+h1,h2,h3,.info-compra__titulo,.seccion__titulo,.at-titulo{ font-family:var(--serif); }
+
+/* barra superior */
+.anuncio{ background:var(--cafe); color:var(--laton-2); font-weight:700; letter-spacing:.04em; }
+
+/* CABECERA */
+.at-header{ position:sticky; top:0; z-index:40; background:var(--textura); background-size:420px auto; border-bottom:6px solid transparent; border-image:var(--lineas) 6; }
+.at-header__in{ display:flex; align-items:center; justify-content:space-between; gap:10px; height:60px; }
+.at-logo{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#fff; font-family:var(--serif); font-weight:800; }
+.at-logo__rm{ color:var(--cafe); background:var(--laton-2); padding:3px 8px; border-radius:6px; font-size:20px; letter-spacing:.04em; }
+.at-logo__ind{ font-size:17px; letter-spacing:.12em; }
+.at-logo__tag{ font:700 10px/1 'Inter',sans-serif; letter-spacing:.18em; color:var(--laton-2); border:1.5px solid var(--laton-2); padding:3px 6px; border-radius:4px; }
+.at-header__sello{ background:var(--laton-2); color:var(--cafe); font-weight:800; font-size:12px; padding:8px 11px; border-radius:6px; white-space:nowrap; }
+@media(max-width:400px){ .at-logo__tag{ display:none; } .at-logo__ind{ font-size:15px; } }
+
+/* GALERÍA */
+.badge-oferta{ background:#b3181f; color:#fff; border-radius:6px; font-weight:800; letter-spacing:.03em; }
+.galeria__sello-peso{ background:var(--laton-2); color:var(--cafe); }
+.galeria__dot.activo{ background:var(--laton); }
+
+/* título / precio */
+.info-compra__eyebrow{ color:var(--laton-osc); font-weight:800; letter-spacing:.16em; }
+.info-compra__titulo{ font-weight:900; font-size:clamp(30px,8.4vw,40px); line-height:1.06; color:var(--cafe); }
+.rm-subtitulo{ color:var(--tinta-2); }
+.precio-bloque{ background:#fff; border:2px solid var(--cafe); border-radius:12px; padding:14px 16px; box-shadow:5px 5px 0 var(--laton); }
+.precio-actual{ font-family:var(--serif); font-weight:900; color:var(--cafe); font-size:clamp(38px,11vw,48px); }
+.precio-tachado{ color:#98897c; }
+.badge-descuento{ background:#b3181f; color:#fff; border-radius:6px; font-weight:800; }
+.precio-bloque__nota{ color:var(--nogal-2); font-weight:700; }
+.precio-actual-wrap{ flex-wrap:wrap; gap:8px; }
+.alerta-stock__texto{ color:#b3181f; font-weight:800; }
+.alerta-stock__barra-fondo{ background:#ead9c6; }
+.alerta-stock__barra-relleno{ background:linear-gradient(90deg,#b3181f,var(--laton)) !important; }
+
+/* BOTÓN: latón, táctil */
+.btn-cta-principal,.barra-fija-inferior__cta{
+  background:linear-gradient(180deg,var(--laton-2),var(--laton)) !important; color:var(--cafe) !important;
+  border:2px solid var(--cafe) !important; border-radius:12px !important; font-weight:900;
+  box-shadow:0 5px 0 var(--laton-osc),0 14px 24px rgba(70,40,26,.3) !important; text-shadow:none;
+}
+.btn-cta-principal__txt{ font-size:19px; letter-spacing:.01em; }
+.btn-cta-principal__sub{ color:var(--nogal); font-weight:700; }
+
+.rm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rm-chips span{ padding:8px 12px; font-size:13px; line-height:1.2; background:#fff; color:var(--cafe); border:1.5px solid var(--cafe); font-weight:700; border-radius:8px; }
+
+/* características: tarjetas nogal oscuras */
+.caracteristica-rapida{ background:var(--textura); background-size:420px auto; border:0; border-radius:12px; box-shadow:none; position:relative; }
+.caracteristica-rapida::before{ content:none; }
+.caracteristica-rapida__icono{ background:var(--laton-2); color:var(--cafe); width:40px; height:40px; border-radius:9px; display:grid; place-items:center; }
+.caracteristica-rapida__titulo{ color:#fff; font-weight:800; }
+.caracteristica-rapida__detalle{ color:#e3cfb3; }
+.ficha{ background:#fff; border:2px solid var(--cafe); border-radius:12px; }
+.ficha__titulo{ font-weight:800; color:var(--cafe); }
+.recuadro-color{ background:var(--piedra); border:1.5px solid var(--laton); border-radius:10px; }
+.recuadro-color__valor{ background:var(--cafe); color:var(--laton-2); border-radius:6px; }
+.chip-incluye{ background:#fff; border:1.5px solid var(--piedra); }
+
+/* kicker y títulos */
+.at-kicker,.seccion__eyebrow{ display:inline-block; font:800 11px/1 'Inter',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--laton-osc); border:1.5px solid var(--laton); padding:7px 11px; border-radius:4px; margin-bottom:12px; }
+.at-kicker--claro{ color:var(--laton-2); border-color:var(--laton-2); }
+.at-titulo,.seccion__titulo{ font-weight:900; font-size:clamp(26px,7.2vw,36px); line-height:1.1; color:var(--cafe); margin:0 0 16px; }
+.at-titulo--claro{ color:#fff; }
+.at-sub{ color:var(--tinta-2); margin:-6px 0 14px; }
+.at-sub em{ font-size:12px; opacity:.8; }
+
+/* divisor de 3 líneas doradas */
+.rm-video-sec,.at-porque,.at-comparar,.at-pasos,.medidas-sec,.at-ambientes,.envios-sec,.mej-faq,.cta-final{ position:relative; }
+.at-porque::before,.at-comparar::before,.at-pasos::before,.at-ambientes::before,.mej-faq::before,.cta-final::before,.medidas-sec::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:7px; background:var(--lineas); opacity:.9; }
+
+/* VIDEO */
+.rm-video-sec{ background:var(--textura); background-size:420px auto; color:#fff; padding:36px 0; }
+.rm-video-sec .seccion__eyebrow{ color:var(--laton-2); border-color:var(--laton-2); }
+.rm-video-sec .seccion__titulo{ color:#fff; }
+.rm-video{ border-radius:14px; border:3px solid var(--laton-2); box-shadow:0 16px 36px rgba(0,0,0,.5); }
+.rm-video__chip{ background:#b3181f; color:#fff; font-weight:800; border-radius:6px; }
+.usos span{ background:rgba(255,255,255,.1); color:#fff; border:1.5px solid rgba(232,189,95,.5); box-shadow:none; border-radius:8px; }
+
+/* POR QUÉ */
+.at-porque{ background:var(--marfil); padding:44px 0 36px; }
+.at-porque__grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.at-card{ display:flex; flex-direction:column; gap:6px; background:#fff; border:2px solid var(--cafe); border-radius:12px; padding:14px; box-shadow:4px 4px 0 var(--laton); font-size:13.5px; color:var(--tinta-2); line-height:1.35; }
+.at-card strong{ font-family:var(--serif); font-size:17px; color:var(--cafe); }
+.at-card__ico{ width:40px; height:40px; display:grid; place-items:center; background:var(--laton-2); border-radius:9px; font-size:20px; }
+
+/* COMPARAR */
+.at-comparar{ background:var(--textura); background-size:420px auto; padding:44px 0 34px; color:#fff; }
+.at-comparar__grid{ display:grid; gap:12px; }
+.at-vs{ border-radius:14px; padding:18px; }
+.at-vs ul{ margin:10px 0 0; padding:0; list-style:none; display:grid; gap:9px; font-size:15px; }
+.at-vs li{ padding-left:26px; position:relative; }
+.at-vs__etiqueta{ font:800 12px/1 'Inter'; letter-spacing:.16em; text-transform:uppercase; }
+.at-vs--comun{ background:rgba(255,255,255,.08); border:1.5px dashed rgba(255,255,255,.35); color:#e6d5c0; }
+.at-vs--comun li::before{ content:"✕"; position:absolute; left:0; color:#ff7b6b; font-weight:900; }
+.at-vs--rm{ background:linear-gradient(180deg,var(--laton-2),var(--laton)); color:var(--cafe); border:2px solid #fff3d1; box-shadow:0 12px 26px rgba(0,0,0,.35); }
+.at-vs--rm li::before{ content:"✓"; position:absolute; left:0; font-weight:900; }
+.at-vs--rm li{ font-weight:700; }
+.at-comparar__nota{ margin:16px 0 0; text-align:center; color:var(--laton-2); font-weight:700; }
+
+/* PASOS */
+.at-pasos{ background:var(--piedra); padding:44px 0 36px; }
+.at-pasos__grid{ display:grid; gap:12px; }
+.at-paso{ position:relative; display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; background:#fff; border:2px solid var(--cafe); border-radius:12px; padding:14px 16px 14px 14px; box-shadow:4px 4px 0 var(--laton); }
+.at-paso__ico{ grid-row:1 / span 2; width:48px; height:48px; border-radius:10px; background:var(--cafe); display:grid; place-items:center; font-size:24px; }
+.at-paso strong{ font-family:var(--serif); font-size:18px; color:var(--cafe); }
+.at-paso > span:last-child{ color:var(--tinta-2); font-size:14px; }
+.at-paso__num{ position:absolute; top:-12px; right:12px; background:var(--laton-2); color:var(--cafe); border:2px solid var(--cafe); width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:900; }
+
+/* MEDIDAS */
+.medidas-sec{ background:var(--marfil); padding-top:44px; }
+.medidas-cifras > div{ background:var(--textura); background-size:420px auto; border-radius:12px; }
+.medidas-cifras strong{ font-family:var(--serif); color:var(--laton-2); font-weight:900; }
+.medidas-cifras span{ color:#ecdcc4; }
+.marco-foto{ border-radius:14px; border:2px solid var(--cafe); box-shadow:6px 6px 0 var(--laton); overflow:hidden; background:#fff; }
+
+/* AMBIENTES */
+.at-ambientes{ background:var(--piedra); padding:44px 0 36px; }
+.at-ambientes__fila{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 16px; -webkit-overflow-scrolling:touch; }
+.at-ambientes__fila figure{ margin:0; flex:0 0 68%; max-width:280px; scroll-snap-align:center; position:relative; border-radius:14px; overflow:hidden; border:2px solid var(--cafe); box-shadow:4px 4px 0 var(--laton); background:#fff; }
+.at-ambientes__fila img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.at-ambientes__fila figcaption{ position:absolute; left:10px; bottom:10px; background:var(--cafe); color:var(--laton-2); font-weight:800; font-size:13px; padding:6px 10px; border-radius:6px; }
+
+/* ENVÍOS / FAQ */
+.envios-sec{ background:var(--marfil); }
+.logos-bloque__titulo{ color:var(--cafe); font-weight:800; }
+.mej-faq{ background:var(--marfil); padding-top:44px; }
+.mej-faq__item{ background:#fff; border:2px solid var(--cafe); border-radius:12px; box-shadow:3px 3px 0 var(--laton); }
+.mej-faq__item summary{ font-weight:800; color:var(--cafe); }
+
+/* CTA FINAL */
+.cta-final{ background:var(--textura); background-size:420px auto; color:#fff; padding-top:50px; }
+.cta-final__titulo{ font-family:var(--serif); color:#fff; font-weight:900; }
+.cta-final .seccion__eyebrow,.cta-final .seccion__eyebrow--claro{ color:var(--laton-2); border-color:var(--laton-2); }
+.cta-final .precio-actual{ color:var(--laton-2); }
+.cta-final .badge-descuento{ background:var(--laton-2); color:var(--cafe); }
+.cta-final__nota{ color:#ecdcc4; }
+.mini-beneficios-footer{ background:var(--cafe); }

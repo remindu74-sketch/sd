@@ -38,7 +38,10 @@
   <link rel="stylesheet" href="css/checkout-modal.css" />
   <link rel="stylesheet" href="css/rediseno.css" />
   <link rel="stylesheet" href="css/ajustes-rm.css" />
-  <link rel="stylesheet" href="css/estilo-oferta.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo-atelier.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
@@ -52,6 +55,18 @@
       <span aria-hidden="true">💳 Pagas al recibir</span><span aria-hidden="true">🚚 Envíos a todo el Perú</span><span aria-hidden="true">✨ Diseño moderno con estructura dorada</span><span aria-hidden="true">🛡️ Garantía de 30 días</span><span aria-hidden="true"><b class="anuncio__estrellas">★★★★★</b> +1000 clientes satisfechos</span>
     </div>
   </div>
+
+  
+  <!-- ===== CABECERA DE MARCA ===== -->
+  <header class="at-header">
+    <div class="contenedor at-header__in">
+      <a class="at-logo" href="#" aria-label="R M Industrias">
+        <span class="at-logo__rm">R M</span><span class="at-logo__ind">INDUSTRIAS</span>
+        <span class="at-logo__tag">MUEBLES</span>
+      </a>
+      <div class="at-header__sello">💵 Pago contra entrega</div>
+    </div>
+  </header>
 
   <!-- ============================================================
        PRODUCTO (hero)
@@ -278,17 +293,56 @@
     </div>
   </section>
 
+  
+  <!-- ============================================================
+       POR QUÉ LA VAS A QUERER
+       ============================================================ -->
+  <section class="at-porque">
+    <div class="contenedor">
+      <span class="at-kicker">Para tu entrada</span>
+      <h2 class="at-titulo">Por qué la vas a querer en tu casa</h2>
+      <div class="at-porque__grid">
+        <div class="at-card"><span class="at-card__ico">✨</span><strong>Se ve de revista</strong><span>Marcos dorados en líneas paralelas que abrazan el tablero.</span></div>
+        <div class="at-card"><span class="at-card__ico">🪵</span><strong>Madera nogal</strong><span>Tablero de melamina de 18 mm, cálido y fácil de limpiar.</span></div>
+        <div class="at-card"><span class="at-card__ico">⚖️</span><strong>Siempre firme</strong><span>Patas niveladoras: queda pareja aunque tu piso no lo esté.</span></div>
+        <div class="at-card"><span class="at-card__ico">📐</span><strong>Medida justa</strong><span>80 cm de ancho y 75 cm de alto: recibidor, pasillo o sala.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HAZ LA COMPARACIÓN
+       ============================================================ -->
+  <section class="at-comparar">
+    <div class="contenedor">
+      <span class="at-kicker at-kicker--claro">Haz la comparación</span>
+      <h2 class="at-titulo at-titulo--claro">Un recibidor que sí marca la diferencia</h2>
+      <div class="at-comparar__grid">
+        <div class="at-vs at-vs--comun">
+          <div class="at-vs__etiqueta">Mueble común</div>
+          <ul><li>Diseño genérico, igual al de todos</li><li>Se bambolea si el piso no está parejo</li><li>Acabado que se ve opaco</li></ul>
+        </div>
+        <div class="at-vs at-vs--rm">
+          <div class="at-vs__etiqueta">Mesa Recibidor R M</div>
+          <ul><li>Estructura dorada en líneas paralelas</li><li>Patas niveladoras enroscables</li><li>Doble proceso de pintura y melamina nogal</li></ul>
+        </div>
+      </div>
+      <p class="at-comparar__nota">Pagas solo al recibir. Si no te convence, tienes 30 días de garantía.</p>
+    </div>
+  </section>
+
   <!-- ============================================================
        CÓMO COMPRAS (3 pasos)
        ============================================================ -->
-  <section class="seccion pasos">
+  <section class="seccion pasos at-pasos">
     <div class="contenedor">
-      <h2 class="seccion__titulo">Pides hoy, pagas al recibir</h2>
-      <ol class="pasos__lista rm-pasos">
-        <li class="paso"><span class="paso__num">1</span><strong>Haces tu pedido</strong></li>
-        <li class="paso"><span class="paso__num">2</span><strong>Confirmas por WhatsApp</strong></li>
-        <li class="paso"><span class="paso__num">3</span><strong>Pagas al recibir</strong></li>
-      </ol>
+      <span class="at-kicker">Así de fácil</span>
+      <h2 class="at-titulo">Pides hoy, pagas cuando llega</h2>
+      <div class="at-pasos__grid">
+        <div class="at-paso"><span class="at-paso__num">1</span><span class="at-paso__ico">📲</span><strong>Haz tu pedido</strong><span>Llenas tus datos en 1 minuto.</span></div>
+        <div class="at-paso"><span class="at-paso__num">2</span><span class="at-paso__ico">💬</span><strong>Confirmas por WhatsApp</strong><span>Coordinamos la entrega contigo.</span></div>
+        <div class="at-paso"><span class="at-paso__num">3</span><span class="at-paso__ico">💵</span><strong>Pagas al recibir</strong><span>Sin adelantos, en casa o en Shalom.</span></div>
+      </div>
     </div>
   </section>
 
@@ -326,6 +380,24 @@
   </section>
 
   
+
+  
+  <!-- ============================================================
+       DÓNDE LUCE
+       ============================================================ -->
+  <section class="at-ambientes">
+    <div class="contenedor">
+      <span class="at-kicker">Ideas para tu hogar</span>
+      <h2 class="at-titulo">Mira cómo luce en cada espacio</h2>
+      <p class="at-sub">Desliza 👉 <em>Imágenes referenciales</em></p>
+    </div>
+    <div class="at-ambientes__fila">
+      <figure><img src="assets/images/galeria-1.jpg" alt="Mesa recibidor en la sala" loading="lazy" /><figcaption>🛋️ Sala</figcaption></figure>
+      <figure><img src="assets/images/galeria-6.jpg" alt="Mesa recibidor en el pasillo" loading="lazy" /><figcaption>🪞 Pasillo</figcaption></figure>
+      <figure><img src="assets/images/galeria-8.jpg" alt="Mesa recibidor en la entrada" loading="lazy" /><figcaption>🚪 Entrada</figcaption></figure>
+      <figure><img src="assets/images/galeria-11.jpg" alt="Mesa recibidor en el recibidor" loading="lazy" /><figcaption>🌿 Recibidor</figcaption></figure>
+    </div>
+  </section>
 
   <!-- ============================================================
        ENVÍOS
