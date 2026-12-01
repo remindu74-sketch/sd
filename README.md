@@ -85,7 +85,7 @@ Sirve para pruebas. **Tu registro real de ventas es el WhatsApp.**
 
 ## 5. Imágenes del producto (`assets/images/`)
 
-- `galeria-1.jpg … galeria-9.jpg` → carrusel principal (4:5)
+- `galeria-1.jpg … galeria-11.jpg` → carrusel principal (4:5)
 - `medidas.jpg` → sección "Medidas del producto"
 - `vista-360.jpg` → bloque bajo "+1,000 clientes felices" (reemplaza al video)
 - `ambiente-recibidor.jpg`, `ambiente-sala.jpg` → sección "Un mueble, varios espacios"
