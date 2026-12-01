@@ -105,19 +105,6 @@ const CheckoutModal = (function () {
     const resto = document.getElementById("modal-checkout-resto");
     if (paso1) paso1.style.display = "flex";
     if (resto) resto.style.display = "none";
-    modoTarjeta(true);
-  }
-
-  // Elegir destino (y la pantalla final) se ve como tarjeta centrada
-  // sobre la landing; el formulario usa la pantalla completa en el celular.
-  function modoTarjeta(activo) {
-    const overlay = document.getElementById("modal-checkout-overlay");
-    const modal = document.querySelector(".modal-checkout");
-    if (overlay) overlay.classList.toggle("modal-overlay--tarjeta", activo);
-    if (modal) {
-      modal.classList.toggle("modal-checkout--tarjeta", activo);
-      modal.scrollTop = 0;
-    }
   }
 
   function elegirDestinoInicial(tipo) {
@@ -127,7 +114,6 @@ const CheckoutModal = (function () {
     const resto = document.getElementById("modal-checkout-resto");
     if (paso1) paso1.style.display = "none";
     if (resto) resto.style.display = "block";
-    modoTarjeta(false);
 
     // Volver a subir al tope del modal para que el cliente vea el
     // formulario desde el principio (Nombre completo, etc.)

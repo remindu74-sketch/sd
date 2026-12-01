@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0e0c" />
+  <meta name="theme-color" content="#1c1a17" />
   <!--
     ⚠️ IMPORTANTE: estas etiquetas (title, description, og:*) son LEÍDAS
     POR WHATSAPP/FACEBOOK/REDES directamente del HTML estático — esas
@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Imagen principal: se pide primero para que el hero cargue rápido -->
   <link rel="preload" as="image" href="assets/images/galeria-1.webp" type="image/webp" />
@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/checkout-modal.css" />
   <link rel="stylesheet" href="css/rediseno.css" />
-  <link rel="stylesheet" href="css/tema-rm.css" />
+  <link rel="stylesheet" href="css/ajustes-rm.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
@@ -51,17 +51,6 @@
       <span aria-hidden="true">💳 Pagas al recibir</span><span aria-hidden="true">🚚 Envíos a todo el Perú</span><span aria-hidden="true">✨ Diseño moderno con estructura dorada</span><span aria-hidden="true">🛡️ Garantía de 30 días</span><span aria-hidden="true"><b class="anuncio__estrellas">★★★★★</b> +1000 clientes satisfechos</span>
     </div>
   </div>
-
-  <!-- ===== CABECERA DE MARCA ===== -->
-  <header class="rm-header">
-    <div class="contenedor rm-header__in">
-      <a class="rm-logo" href="#seccion-producto" aria-label="R M Industrias">
-        <span class="rm-logo__mono">RM</span>
-        <span class="rm-logo__texto">R M <em>Industrias</em></span>
-      </a>
-      <span class="rm-header__sello">Pago contra entrega</span>
-    </div>
-  </header>
 
   <!-- ============================================================
        PRODUCTO (hero)
@@ -80,34 +69,34 @@
 
         <div class="galeria__principal-wrap">
           <div class="galeria__miniaturas">
-            <button class="miniatura activa" data-indice="0" aria-label="Ver imagen 1"><img src="assets/images/galeria-1.jpg" alt="" loading="lazy" /></button>
-            <button class="miniatura" data-indice="1" aria-label="Ver imagen 2"><img src="assets/images/galeria-2.jpg" alt="" loading="lazy" /></button>
-            <button class="miniatura" data-indice="2" aria-label="Ver imagen 3"><img src="assets/images/galeria-3.jpg" alt="" loading="lazy" /></button>
-            <button class="miniatura" data-indice="3" aria-label="Ver imagen 4"><img src="assets/images/galeria-4.jpg" alt="" loading="lazy" /></button>
-            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5"><img src="assets/images/galeria-5.jpg" alt="" loading="lazy" /></button>
-            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6"><img src="assets/images/galeria-6.jpg" alt="" loading="lazy" /></button>
+            <button class="miniatura activa" data-indice="0" aria-label="Ver imagen 1"><img src="assets/images/galeria-1.jpg" alt="Mesa recibidor moderna con estructura dorada, vista en perspectiva" loading="lazy" /></button>
+            <button class="miniatura" data-indice="1" aria-label="Ver imagen 2"><img src="assets/images/galeria-2.jpg" alt="Mesa recibidor con estructura dorada de líneas paralelas, vista frontal en ángulo" loading="lazy" /></button>
+            <button class="miniatura" data-indice="2" aria-label="Ver imagen 3"><img src="assets/images/galeria-3.jpg" alt="Mesa recibidor vista de frente: 80 cm de ancho y 75 cm de alto" loading="lazy" /></button>
+            <button class="miniatura" data-indice="3" aria-label="Ver imagen 4"><img src="assets/images/galeria-4.jpg" alt="Mesa recibidor dorada con tablero acabado tipo madera, vista lateral" loading="lazy" /></button>
+            <button class="miniatura" data-indice="4" aria-label="Ver imagen 5"><img src="assets/images/galeria-5.jpg" alt="Detalle del vértice: marcos dorados sobre el tablero tipo madera" loading="lazy" /></button>
+            <button class="miniatura" data-indice="5" aria-label="Ver imagen 6"><img src="assets/images/galeria-6.jpg" alt="Detalle de la estructura metálica dorada de las patas" loading="lazy" /></button>
           </div>
 
           <!-- Imágenes: assets/images/galeria-1 … galeria-6 (.webp + .jpg de respaldo, 4:5) -->
           <div class="galeria__carrusel" id="galeria-carrusel">
             <div class="galeria__slide" data-slide="0">
               <div class="galeria__sello-peso">ANCHO<strong>80</strong>cm</div>
-              <picture><source srcset="assets/images/galeria-1.webp" type="image/webp" /><img src="assets/images/galeria-1.jpg" alt="Mesa recibidor moderna con estructura dorada, vista en perspectiva" fetchpriority="high" /></picture>
+              <picture><source srcset="assets/images/galeria-1.webp" type="image/webp" /><img src="assets/images/galeria-1.jpg" alt="Mesa recibidora en entrada con espejo redondo y lámpara" fetchpriority="high" /></picture>
             </div>
             <div class="galeria__slide" data-slide="1">
-              <picture><source srcset="assets/images/galeria-2.webp" type="image/webp" /><img src="assets/images/galeria-2.jpg" alt="Mesa recibidor con estructura dorada de líneas paralelas, vista frontal en ángulo" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-2.webp" type="image/webp" /><img src="assets/images/galeria-2.jpg" alt="Mesa recibidora sala con medidas y características" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="2">
-              <picture><source srcset="assets/images/galeria-3.webp" type="image/webp" /><img src="assets/images/galeria-3.jpg" alt="Mesa recibidor vista de frente: 80 cm de ancho y 75 cm de alto" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-3.webp" type="image/webp" /><img src="assets/images/galeria-3.jpg" alt="Consola industrial madera y metal, vista en perspectiva" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="3">
-              <picture><source srcset="assets/images/galeria-4.webp" type="image/webp" /><img src="assets/images/galeria-4.jpg" alt="Mesa recibidor dorada con tablero acabado tipo madera, vista lateral" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-4.webp" type="image/webp" /><img src="assets/images/galeria-4.jpg" alt="Consola industrial madera y metal, vista frontal" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="4">
-              <picture><source srcset="assets/images/galeria-5.webp" type="image/webp" /><img src="assets/images/galeria-5.jpg" alt="Detalle del vértice: marcos dorados sobre el tablero tipo madera" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-5.webp" type="image/webp" /><img src="assets/images/galeria-5.jpg" alt="Consola con malla metálica electrosoldada, vista lateral" loading="lazy" /></picture>
             </div>
             <div class="galeria__slide" data-slide="5">
-              <picture><source srcset="assets/images/galeria-6.webp" type="image/webp" /><img src="assets/images/galeria-6.jpg" alt="Detalle de la estructura metálica dorada de las patas" loading="lazy" /></picture>
+              <picture><source srcset="assets/images/galeria-6.webp" type="image/webp" /><img src="assets/images/galeria-6.jpg" alt="Consola de entrada con plantas y llaves" loading="lazy" /></picture>
             </div>
           </div>
         </div>
@@ -131,7 +120,7 @@
 
         <p class="info-compra__eyebrow">Colección Dorada · Recibidor</p>
         <!-- EDITAR: nombre visible del producto en el título principal -->
-        <h1 class="info-compra__titulo">Mesa Recibidor <span class="rm-oro">Moderna</span> <span class="info-compra__verificado" title="Producto verificado">✔</span></h1>
+        <h1 class="info-compra__titulo">Mesa Recibidor Moderna <span class="info-compra__verificado" title="Producto verificado">✔</span></h1>
         <p class="rm-subtitulo">Estructura metálica dorada y tablero acabado tipo madera. El mueble que hace que tu entrada se vea de revista.</p>
 
         <a class="info-compra__resenas" href="#resenas">
@@ -281,7 +270,7 @@
   <section class="seccion espacios-sec rm-video-sec">
     <div class="contenedor">
       <p class="seccion__eyebrow">Sin filtros, sin renders</p>
-      <h2 class="seccion__titulo">Así luce <span class="rm-oro">en persona</span></h2>
+      <h2 class="seccion__titulo">Así luce en persona</h2>
       <p class="seccion__sub">Video real del producto. Lo que ves es lo que recibes.</p>
       <div class="rm-video">
         <video src="assets/video/video-mesa.mp4" poster="assets/video/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video real de la mesa recibidor"></video>
@@ -300,7 +289,7 @@
     <div class="contenedor medidas-sec__grid">
       <div>
         <p class="seccion__eyebrow">Medidas del producto</p>
-        <h2 class="seccion__titulo">Elegante, firme y a la medida <span class="rm-oro">de tu entrada</span></h2>
+        <h2 class="seccion__titulo">Elegante, firme y a la medida de tu entrada</h2>
         <p class="seccion__sub">Medidas tomadas sobre el producto real.</p>
         <div class="medidas-cifras">
           <div><strong>80</strong><span>cm de ancho</span></div>
@@ -380,7 +369,7 @@
   <section class="seccion envios-sec">
     <div class="contenedor">
       <p class="seccion__eyebrow">Envíos garantizados a todo el Perú</p>
-      <h2 class="seccion__titulo">Llega bien embalada <span class="rm-oro">a tu puerta</span></h2>
+      <h2 class="seccion__titulo">Llega bien embalada a tu puerta</h2>
       <p class="seccion__sub">Esquineros de cartón y film transparente en cada envío.</p>
     </div>
 
@@ -515,7 +504,7 @@
       </div>
       <div class="cta-final__info">
         <p class="seccion__eyebrow seccion__eyebrow--claro">R M Industrias · Súper oferta</p>
-        <h2 class="cta-final__titulo">Dale un toque <span class="rm-oro">de lujo</span> a tu entrada</h2>
+        <h2 class="cta-final__titulo">Dale un toque de lujo a tu entrada</h2>
         <div class="precio-actual-wrap precio-actual-wrap--claro">
           <span class="precio-actual">S/ 200.00</span>
           <span class="precio-tachado">S/ 260.00</span>

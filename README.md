@@ -30,7 +30,7 @@ COSTO_ENVIO_LIMA: 10.00,          // solo Lima; provincia no suma envío
 TIKTOK_PIXEL_ID: "",              // pega aquí el pixel de TikTok de este producto
 ```
 
-Si cambias los precios, actualiza también los textos `S/ 200.00` y `S/ 260.00` (y `-24%`) en `index.html`.
+Si cambias los precios, actualiza también los textos `S/ 200.00` y `S/ 260.00` (y `-23%`) en `index.html`.
 
 ## 3. Cómo funciona el flujo ahora
 
