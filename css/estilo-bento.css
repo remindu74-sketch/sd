@@ -213,3 +213,5 @@ h1,h2,h3,.info-compra__titulo,.seccion__titulo,.at-titulo{ font-family:var(--f);
 .at-dim b{ color:var(--oro-2); font-weight:800; margin-right:3px; }
 .at-dim--largo{ top:34%; left:12px; }
 .at-dim--alto{ right:12px; top:34%; }
+
+.galeria__slide img{ object-fit:cover !important; }

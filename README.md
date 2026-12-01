@@ -86,7 +86,7 @@ Sirve para pruebas. **Tu registro real de ventas es el WhatsApp.**
 ## 5. Imágenes del producto (`assets/images/`)
 
 - `galeria-1.jpg … galeria-14.jpg` → carrusel principal (4:5)
-- las medidas (90 largo × 85 alto × 30 ancho) están en el HTML sobre la foto real-3.jpg
+- las medidas (90 largo × 85 alto × 30 ancho) están en el HTML sobre la foto nueva-4.webp
 - `vista-360.jpg` → bloque bajo "+1,000 clientes felices" (reemplaza al video)
 - `ambiente-recibidor.jpg`, `ambiente-sala.jpg` → sección "Un mueble, varios espacios"
 - `envio-1.jpg … envio-4.jpg` → carrusel de envíos
